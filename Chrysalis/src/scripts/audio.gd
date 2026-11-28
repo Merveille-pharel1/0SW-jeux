@@ -2,6 +2,8 @@ extends Node2D
 
 @onready var musicsNode: Node = $Musics
 
+signal mute_changed(enabled: bool)
+
 const SILENT_DB := -80.0
 const SFX_POOL_SIZE := 4
 const DEFAULT_VOLUME := 0.6
@@ -45,14 +47,27 @@ func _ready() -> void:
 		
 	load_volumes()
 
+
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("mute") and not event.is_echo():
-		isMuted = not isMuted
-		_on_muted()	
+		set_muted(not isMuted)
+		# isMuted = not isMuted
+		# _on_muted()	
+
+
+func is_muted() -> bool:
+	return isMuted
+
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
 		save_volumes()
+
+func set_muted(enabled: bool) -> void:
+	isMuted = enabled
+	AudioServer.set_bus_mute(masterIndex, isMuted)
+	mute_changed.emit(isMuted)
+	save_volumes()
 
 
 func _on_muted() -> void:
@@ -124,14 +139,24 @@ func set_volume(bus_name: StringName, value: float) -> void:
 	var idx := AudioServer.get_bus_index(bus_name)
 	if idx == -1:
 		return
-	AudioServer.set_bus_volume_db(idx, linear_to_db(maxf(value, 0.01)))
-	AudioServer.set_bus_mute(idx, value < 0.01)
+
+	value = clampf(value, 0.0, 1.0)	
+
+	# Un volume nul est représenté par -INF.
+	AudioServer.set_bus_volume_db(idx, linear_to_db(value))
+
+	if bus_name == &"Master":
+		AudioServer.set_bus_mute(idx, isMuted)
+	else:
+		AudioServer.set_bus_mute(idx, false)
 
 
 func get_volume(bus_name: StringName) -> float:
 	var idx := AudioServer.get_bus_index(bus_name)
-	if idx == -1 or AudioServer.is_bus_mute(idx):
+	if idx == -1:
 		return 0.0
+
+	# Lire le volume configuré, même lorsque le son est coupé.
 	return db_to_linear(AudioServer.get_bus_volume_db(idx))
 	
 
@@ -143,6 +168,8 @@ func save_volumes() -> void:
 	
 	for bus in VOLUME_BUSES:
 		cfg.set_value("audio", String(bus), get_volume(bus))
+
+	cfg.set_value("audio", "muted", isMuted)
 		
 	var err := cfg.save(AUDIO_CONFIG_PATH)
 	if err != OK:
@@ -159,6 +186,10 @@ func load_volumes() -> void:
 			value = clampf(cfg.get_value("audio", String(bus), DEFAULT_VOLUME), 0.0, 1.0)
 		
 		set_volume(bus, value)
+	
+	isMuted = bool(cfg.get_value("audio", "muted", false))
+	AudioServer.set_bus_mute(masterIndex, isMuted)
+	mute_changed.emit(isMuted)
 
 # EFFETS
 

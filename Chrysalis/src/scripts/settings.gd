@@ -12,6 +12,14 @@ extends Control
 
 signal closed
 
+const SETTINGS_PATH := "user://settings.cfg"
+
+const DIFFICULTY_BUTTONS := {
+	"Easy": "EasyButton",
+	"Normal": "NormalButton",
+	"Difficult": "DifficultButton",
+}
+
 const TABS := {
 	"AudioButton": ["AUDIO", "AudioContainer"],
 	"ControlsButton": ["CONTRÔLES", "ControlsContainer"],
@@ -30,13 +38,26 @@ func _ready() -> void:
 
 	controls_container.controls_rebuilt.connect(_configure_binding_navigation)
 
-	show_tab("AudioButton")
-
+	load_difficulty()
 	_sync_difficulty()
+
+	show_tab("AudioButton")
 	_configure_binding_navigation()
 
 	if not embedded_mode:
 		call_deferred("_focus_selected_tab")
+
+
+func _on_easy_button_pressed() -> void:
+	set_difficulty("Easy")
+
+
+func _on_normal_button_pressed() -> void:
+	set_difficulty("Normal")
+
+
+func _on_difficult_button_pressed() -> void:
+	set_difficulty("Difficult")
 
 
 func show_tab(button_name: String) -> void:
@@ -79,8 +100,9 @@ func _first_setting() -> Control:
 	match selected_tab:
 		"ControlsButton":
 			return controls_container.keyboardButtun
+
 		"DifficultyButton":
-			return selectedSetting.get_node("DifficultyContainer/EasyButton")
+			return _get_difficulty_button()
 
 	return selectedSetting.get_node("AudioContainer/MasterContainer/Slider")
 
@@ -147,28 +169,82 @@ func _configure_binding_navigation() -> void:
 			button.focus_next = button.get_path_to(row[column + 1] if column + 1 < row.size() else down)
 
 
+func _get_difficulty_button() -> TextureButton:
+	var button_name: String = DIFFICULTY_BUTTONS.get(
+		game_difficulty,
+		"NormalButton"
+	)
+
+	return selectedSetting.get_node(
+		"DifficultyContainer/" + button_name
+	) as TextureButton
+
+
+func set_difficulty(value: String) -> void:
+	if not DIFFICULTY_BUTTONS.has(value):
+		return
+
+	game_difficulty = value
+	_sync_difficulty()
+	save_difficulty()
+	_get_difficulty_button().grab_focus()
+
+
 func _sync_difficulty() -> void:
-	var names := {"EasyButton": "Easy", "NormalButton": "Normal", "DifficultButton": "Difficult"}
-	if game_difficulty not in names.values():
+	if not DIFFICULTY_BUTTONS.has(game_difficulty):
 		game_difficulty = "Normal"
-		
-	for button_name: String in names:
+
+	for difficulty: String in DIFFICULTY_BUTTONS:
+		var button_name: String = DIFFICULTY_BUTTONS[difficulty]
 		var button: TextureButton = selectedSetting.get_node("DifficultyContainer/" + button_name)
-		button.set_pressed_no_signal(names[button_name] == game_difficulty)
+
+		button.set_pressed_no_signal(difficulty == game_difficulty)
+
+	# Entrer dans le panneau avec Droite ou Tab mène au choix enregistré.
+	var tab := settingsContainer.get_node("DifficultyButton") as Control
+	var selected_button := _get_difficulty_button()
+
+	tab.focus_neighbor_right = tab.get_path_to(selected_button)
+	tab.focus_next = tab.get_path_to(selected_button)
+
+	if selected_tab == "DifficultyButton":
+		return_button.focus_neighbor_right = return_button.get_path_to(selected_button)
 
 
-func _on_easy_button_pressed() -> void:
-	game_difficulty = "Easy"
-	_sync_difficulty()
+#region Enregistrement 
 
-func _on_normal_button_pressed() -> void:
+func load_difficulty() -> void:
+	var config := ConfigFile.new()
+	var error := config.load(SETTINGS_PATH)
+
 	game_difficulty = "Normal"
-	_sync_difficulty()
 
-func _on_difficult_button_pressed() -> void:
-	game_difficulty = "Difficult"
-	_sync_difficulty()
+	if error == OK:
+		var saved := String(
+			config.get_value("game", "difficulty", "Normal")
+		)
 
+		if DIFFICULTY_BUTTONS.has(saved):
+			game_difficulty = saved
+
+
+func save_difficulty() -> void:
+	var config := ConfigFile.new()
+	var error := config.load(SETTINGS_PATH)
+
+	# Ne pas écraser un fichier existant qu'on n'arrive pas à lire.
+	if error != OK and error != ERR_FILE_NOT_FOUND:
+		push_warning("Impossible de lire les paramètres : %d" % error)
+		return
+
+	config.set_value("game", "difficulty", game_difficulty)
+
+	error = config.save(SETTINGS_PATH)
+
+	if error != OK:
+		push_warning("Impossible d'enregistrer la difficulté : %d" % error)
+
+#endregion
 
 func _on_return_button_pressed() -> void:
 	if embedded_mode:
@@ -181,17 +257,25 @@ func _on_return_button_pressed() -> void:
 
 func open() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+
+	load_difficulty()
+	_sync_difficulty()
+
 	show()
 	show_tab("AudioButton")
+
 	_focus_selected_tab()
 
 
 func close() -> void:
 	Audio.save_volumes()
 	controls_container.cancel_rebinding()
+
 	hide()
+
 	if embedded_mode:
 		process_mode = Node.PROCESS_MODE_DISABLED
+		
 	closed.emit()
 
 
