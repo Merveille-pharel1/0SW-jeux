@@ -67,12 +67,17 @@ stretch_mode = 0
 
 [node name="Label" type="Label" parent="UI/MenuButtons/PlayButton" unique_id=2045671658]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.4
-anchor_top = 0.39000002
-anchor_right = 0.597
-anchor_bottom = 0.62
-offset_right = 0.16999817
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -14.0
+offset_right = 32.0
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_colors/font_color = Color(0.91764706, 0.95686275, 1, 1)
 theme_override_colors/font_outline_color = Color(0.14117648, 0.3019608, 0.56078434, 1)
 theme_override_constants/outline_size = 2
@@ -93,19 +98,23 @@ stretch_mode = 0
 
 [node name="Label" type="Label" parent="UI/MenuButtons/SettingsButton" unique_id=449404032]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.4
-anchor_top = 0.39000002
-anchor_right = 0.597
-anchor_bottom = 0.62
-offset_right = 14.169998
-offset_bottom = 5.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -61.0
+offset_top = -14.0
+offset_right = 61.0
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_colors/font_color = Color(0.91764706, 0.95686275, 1, 1)
 theme_override_colors/font_outline_color = Color(0.14117648, 0.3019608, 0.56078434, 1)
 theme_override_constants/outline_size = 2
 theme_override_fonts/font = ExtResource("4_wu84c")
 theme_override_font_sizes/font_size = 20
-text = "Settings"
+text = "Paramètres"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -120,15 +129,17 @@ stretch_mode = 0
 
 [node name="Label" type="Label" parent="UI/MenuButtons/InfoButton" unique_id=889221148]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.4
-anchor_top = 0.39000002
-anchor_right = 0.597
-anchor_bottom = 0.62
-offset_left = -41.0
-offset_top = -2.0
-offset_right = 50.17
-offset_bottom = 5.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -75.0
+offset_top = -14.0
+offset_right = 75.0
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_colors/font_color = Color(0.91764706, 0.95686275, 1, 1)
 theme_override_colors/font_outline_color = Color(0.14117648, 0.3019608, 0.56078434, 1)
 theme_override_constants/outline_size = 2
@@ -149,12 +160,17 @@ stretch_mode = 0
 
 [node name="Label" type="Label" parent="UI/MenuButtons/ExitButton" unique_id=1797979514]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.4
-anchor_top = 0.39000002
-anchor_right = 0.597
-anchor_bottom = 0.62
-offset_right = 0.16999817
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -44.5
+offset_top = -14.0
+offset_right = 44.5
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_colors/font_color = Color(0.91764706, 0.95686275, 1, 1)
 theme_override_colors/font_outline_color = Color(0.14117648, 0.3019608, 0.56078434, 1)
 theme_override_constants/outline_size = 2
@@ -175,6 +191,7 @@ position = Vector2(457, 92)
 [connection signal="pressed" from="UI/MenuButtons/SettingsButton" to="." method="_on_settings_button_pressed"]
 [connection signal="mouse_entered" from="UI/MenuButtons/InfoButton" to="." method="_on_info_button_mouse_entered"]
 [connection signal="mouse_exited" from="UI/MenuButtons/InfoButton" to="." method="_on_info_button_mouse_exited"]
+[connection signal="pressed" from="UI/MenuButtons/InfoButton" to="." method="_on_info_button_pressed"]
 [connection signal="mouse_entered" from="UI/MenuButtons/ExitButton" to="." method="_on_exit_button_mouse_entered"]
 [connection signal="mouse_exited" from="UI/MenuButtons/ExitButton" to="." method="_on_exit_button_mouse_exited"]
 [connection signal="pressed" from="UI/MenuButtons/ExitButton" to="." method="_on_exit_button_pressed"]

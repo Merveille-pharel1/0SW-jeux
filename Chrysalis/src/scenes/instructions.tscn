@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://cjipgaguicf1m"]
+
+[ext_resource type="Script" uid="uid://b0l2a0fyyg737" path="res://scripts/instructions.gd" id="1_c6be6"]
+[ext_resource type="Texture2D" uid="uid://dnmub5hh8dtbk" path="res://assets/sprites/ui/Instructions.png" id="1_dkfqi"]
+[ext_resource type="Texture2D" uid="uid://c2v0t1mqskw1w" path="res://assets/sprites/ui/bouton_settings_normal.png" id="2_r7su1"]
+[ext_resource type="Texture2D" uid="uid://bccx7855lms31" path="res://assets/sprites/ui/bouton_settings_hover.png" id="3_c6be6"]
+[ext_resource type="Texture2D" uid="uid://bk3fspy3tim6b" path="res://assets/icons/arrow_back.svg" id="4_i2hxp"]
+[ext_resource type="FontFile" uid="uid://cv1st1lyjb0oc" path="res://assets/fonts/Cinzel-Regular.ttf" id="5_2n4j6"]
+
+[node name="Instructions" type="Control" unique_id=1422842161]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_c6be6")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=2116033592]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_dkfqi")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="ReturnButton" type="TextureButton" parent="." unique_id=1519168913]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 28.0
+offset_top = -95.0
+offset_right = 262.0
+offset_bottom = -27.0
+grow_vertical = 0
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../MarginContainer/HBoxContainer/LeftPanel/MarginContainer/SettingsContainer/AudioButton")
+focus_neighbor_right = NodePath("../MarginContainer/HBoxContainer/RightPanel/MarginContainer/SelectedSetting/AudioContainer/MasterContainer/Slider")
+focus_neighbor_bottom = NodePath("../MarginContainer/HBoxContainer/LeftPanel/MarginContainer/SettingsContainer/AudioButton")
+texture_normal = ExtResource("2_r7su1")
+texture_pressed = ExtResource("3_c6be6")
+texture_hover = ExtResource("3_c6be6")
+texture_focused = ExtResource("3_c6be6")
+ignore_texture_size = true
+stretch_mode = 0
+metadata/_edit_group_ = true
+
+[node name="ReturnIcon" type="TextureRect" parent="ReturnButton" unique_id=1010461697]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 20.0
+offset_top = -20.0
+offset_right = 60.0
+offset_bottom = 20.0
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_i2hxp")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="ReturnButton" unique_id=1413239326]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -47.0
+offset_top = -16.0
+offset_right = 47.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.91764706, 0.95686275, 1, 1)
+theme_override_colors/font_outline_color = Color(0.14117648, 0.3019608, 0.56078434, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("5_2n4j6")
+theme_override_font_sizes/font_size = 23
+text = "RETOUR"
+
+[connection signal="pressed" from="ReturnButton" to="." method="_on_return_button_pressed"]

@@ -1,7 +1,6 @@
 class_name PauseMenu
 extends CanvasLayer
 
-@export var pause_action: StringName = &"pause"
 @export_file("*.tscn") var main_menu_path := "res://scenes/main_menu.tscn"
 
 @onready var resume_button: Button = %ResumeButton
@@ -41,8 +40,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		if options_menu.call("is_rebinding"):
 			return
 	
-	var wants_pause := event.is_action_pressed(pause_action)
-	var wants_back := visible and event.is_action_pressed("ui_cancel")
+	var wants_pause := event.is_action_pressed("pause")
+	var wants_back := visible and event.is_action_pressed("pause")
 	if not wants_pause and not wants_back:
 		return
 
