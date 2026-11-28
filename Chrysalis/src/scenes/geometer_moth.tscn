@@ -125,6 +125,7 @@ size = Vector2(30.600677, 56)
 
 [node name="GeometerMoth" unique_id=1928453538 instance=ExtResource("1_m261u")]
 ennemy_type = "Aerial"
+is_boss = true
 
 [node name="HealthBar" parent="." index="0" unique_id=778722980]
 gap = 0.0

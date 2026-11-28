@@ -15,17 +15,19 @@ func enter():
 
 	await anim_ennemy.animation_finished
 
+	ennemy.register_death()
+
 	if is_instance_valid(ennemy):
 		ennemy.queue_free()
 
 
-func _input(event: InputEvent) -> void:
+func _input(_event: InputEvent) -> void:
 	pass
 
-func handle_inputs(input_event: InputEvent) -> void :	
+func handle_inputs(_input_event: InputEvent) -> void :	
 	pass
 
-func physics_update(delta: float) -> void:
+func physics_update(_delta: float) -> void:
 	pass
 
 

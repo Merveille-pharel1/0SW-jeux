@@ -16,6 +16,8 @@ extends CharacterBody2D
 @export var lose_player_distance: float = 350.0
 @export_enum("Gauche:-1", "Droite:1") var direction := -1 
 @export var patrol_radius: float = 300.0
+@export var is_boss: bool = false
+
 
 signal hit_received(amount: int)
 
@@ -28,6 +30,8 @@ var hit_tween: Tween
 var patrol_origin: Vector2
 var left_limit := 0.0
 var right_limit := 0.0
+var death_counted := false
+
 
 func _ready() -> void:
 	health = max_health
@@ -196,3 +200,11 @@ func play_damage_flash() -> void:
 	hit_tween = create_tween()
 	hit_tween.tween_interval(0.04)
 	hit_tween.tween_property(hit_material, "shader_parameter/hit_strength", 0.0, 0.11)
+
+
+func register_death() -> void:
+	if death_counted:
+		return
+
+	death_counted = true
+	RunStats.register_kill(is_boss)

@@ -20,16 +20,23 @@ func enter():
 	await get_tree().create_timer(respawn_delay).timeout
 
 	if is_instance_valid(player):
-		get_tree().reload_current_scene()
+		RunStats.finish_run(false, 0, player.max_health)
+
+		get_tree().call_deferred(
+			"change_scene_to_file",
+			"res://scenes/defeat.tscn"
+		)
+
+		# get_tree().reload_current_scene()
 
 func _input(event: InputEvent) -> void:
 	handle_inputs(event)
 
-func handle_inputs(input_event: InputEvent) -> void :
+func handle_inputs(_input_event: InputEvent) -> void :
 	pass
 
 
-func physics_update(delta: float) -> void:
+func physics_update(_delta: float) -> void:
 	pass
 
 func exit() -> void:

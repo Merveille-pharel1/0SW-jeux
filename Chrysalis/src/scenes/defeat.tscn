@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://dfopem777ewc6"]
+
+[ext_resource type="PackedScene" uid="uid://barvr3f7cs8xr" path="res://scenes/end_screen.tscn" id="1_5bdnp"]
+
+[node name="defeat" unique_id=1927603976 instance=ExtResource("1_5bdnp")]
