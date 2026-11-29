@@ -1,42 +1,45 @@
 extends Node
 
-const SAVE_PATH := "user://performances.json"
+const SAVE_PATH := "user://level_performances.cfg"
 const SETTINGS_PATH := "user://settings.cfg"
 
 var active := false
-var elapsed_time: float = 0.0
-var enemies_killed: int = 0
-var bosses_killed: int = 0
-var difficulty: String = "Normal"
-
 var last_result: Dictionary = {}
-var history: Array = []
+var _level_id: StringName
+var _difficulty := "Normal"
+var _elapsed := 0.0
+var _enemies := 0
+var _bosses := 0
+
+var current_level_path: String = ""
+var next_level_path: String = ""
 
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	load_history()
+	process_mode = Node.PROCESS_MODE_PAUSABLE
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if active:
-		elapsed_time += delta
+		_elapsed += delta
 
 
-func start_run() -> void:
-	elapsed_time = 0.0
-	enemies_killed = 0
-	bosses_killed = 0
+func start_level(level_id: StringName, level_path: String, next_path: String = "") -> void:
+	current_level_path = level_path
+	next_level_path = next_path
+
+	_level_id = level_id
+	_elapsed = 0.0
+	_enemies = 0
+	_bosses = 0
 	last_result = {}
 
 	var config := ConfigFile.new()
-	config.load(SETTINGS_PATH)
-
-	difficulty = String(config.get_value("game", "difficulty", "Normal"))
-
-	if difficulty not in ["Easy", "Normal", "Difficult"]:
-		difficulty = "Normal"
+	_difficulty = "Normal"
+	if config.load(SETTINGS_PATH) == OK:
+		var saved := String(config.get_value("game", "difficulty", "Normal"))
+		if saved in ["Easy", "Normal", "Difficult"]:
+			_difficulty = saved
 
 	active = true
 
@@ -44,94 +47,86 @@ func start_run() -> void:
 func register_kill(is_boss: bool = false) -> void:
 	if not active:
 		return
-
 	if is_boss:
-		bosses_killed += 1
+		_bosses += 1
 	else:
-		enemies_killed += 1 
+		_enemies += 1
 
 
-func finish_run(won: bool, health: int, max_health: int) -> void:
-	if not active: 
-		return
-	
+func finish_level(won: bool, health: int, max_health: int) -> bool:
+	if not active:
+		return false
+
 	active = false
-
 	var health_percent := 0.0
 	if max_health > 0:
-		health_percent = clampf((float(health) / max_health * 100), 0.0, 100.0)
+		health_percent = clampf(float(health) / max_health * 100.0, 0.0, 100.0)
 
 	last_result = {
 		"won": won,
-		"difficulty": difficulty,
-		"time": elapsed_time,
-		"enemies": enemies_killed,
-		"bosses": bosses_killed,
+		"level_id": String(_level_id),
+		"difficulty": _difficulty,
+		"time_ms": roundi(_elapsed * 1000.0),
+		"enemies": _enemies,
+		"bosses": _bosses,
 		"health_percent": health_percent,
-		"date": Time.get_datetime_string_from_system()
 	}
 
-	print(last_result)
+	var config := ConfigFile.new()
+	var error := config.load(SAVE_PATH)
+	if error != OK and error != ERR_FILE_NOT_FOUND:
+		push_warning("Impossible de lire les performances (%d)." % error)
+		return true
 
-	history.append(last_result.duplicate(true))
-	save_history()
+	var section := _section(String(_level_id), _difficulty)
+	var attempts := _read_attempts(config, section)
 
+	attempts.append(last_result.duplicate())
+	config.set_value(section, "attempts", attempts)
+	error = config.save(SAVE_PATH)
 
-func filter(entry: Variant) -> bool:
-	if not entry is Dictionary:
-		return false
+	if error != OK:
+		push_warning("Impossible de sauvegarder les performances (%d)." % error)
 
-	return entry.has_all(["won", "difficulty", "time","enemies", "bosses", "health_percent", "date"])
-
-
-func load_history() -> void:
-	if not FileAccess.file_exists(SAVE_PATH):
-		return
-	
-	var file := FileAccess.open(SAVE_PATH, FileAccess.READ)
-	if file == null:
-		return
-
-	var data: Variant = JSON.parse_string(file.get_as_text())
-	file.close()
-
-	if data is Array:
-		history = data.filter(filter)
+	return true
 
 
-func save_history() -> void:
-	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+func get_leaderboard(level_id: String, difficulty: String) -> Array[Dictionary]:
+	var results: Array[Dictionary] = []
+	var config := ConfigFile.new()
+	if config.load(SAVE_PATH) != OK:
+		return results
 
-	if file == null:
-		push_warning("Impossible de sauvegarder les performances.")
-		return
-
-	file.store_string(JSON.stringify(history, "\t"))
-	file.close()
-
-
-func get_leaderboard(selected_difficulty: String) -> Array:
-	var results: Array = []
-
-	for entry: Dictionary in history:
-		if entry["won"] and entry["difficulty"] == selected_difficulty:
+	for entry in _read_attempts(config, _section(level_id, difficulty)):
+		if entry["won"]:
 			results.append(entry)
 
-	results.sort_custom(_is_better)
-
-	return results.slice(0, mini(results.size(), 3))
-
-
-func _is_better(a: Dictionary, b: Dictionary) -> bool:
-	if a["time"] == b["time"]:
-		return a["health_percent"] > b["health_percent"]
-
-	return a["time"] < b["time"]
+	results.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		if a["time_ms"] == b["time_ms"]:
+			return a["health_percent"] > b["health_percent"]
+		return a["time_ms"] < b["time_ms"]
+	)
+	if results.size() > 10:
+		results.resize(10)
+	return results
 
 
-func format_time(seconds: float) -> String:
-	var total := int(seconds)
-	var hours := floori(total / 3600.0)
-	var minutes := floori(total / 60.0) % 60
+func _read_attempts(config: ConfigFile, section: String) -> Array[Dictionary]:
+	var entries: Array[Dictionary] = []
+	var data: Variant = config.get_value(section, "attempts", [])
+	if data is Array:
+		for entry: Variant in data:
+			if entry is Dictionary and entry.get("won") is bool \
+					and entry.get("time_ms") is int and (entry.get("health_percent") is float \
+					or entry.get("health_percent") is int):
+				entries.append(entry)
+	return entries
 
-	return "%02d:%02d:%02d" % [hours, minutes, total % 60]
+
+func _section(level_id: String, difficulty: String) -> String:
+	return "%s.%s" % [level_id.uri_encode(), difficulty]
+
+
+func format_time(milliseconds: int) -> String:
+	var seconds := floori(milliseconds / 1000.0)
+	return "%02d:%02d.%03d" % [floori(seconds / 60.0), seconds % 60, milliseconds % 1000]

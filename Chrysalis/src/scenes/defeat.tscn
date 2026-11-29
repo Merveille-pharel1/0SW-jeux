@@ -1,5 +1,10 @@
 [gd_scene format=3 uid="uid://dfopem777ewc6"]
 
 [ext_resource type="PackedScene" uid="uid://barvr3f7cs8xr" path="res://scenes/end_screen.tscn" id="1_5bdnp"]
+[ext_resource type="Texture2D" uid="uid://bk4ge78c1yi8f" path="res://assets/sprites/ui/endings/defeat.png" id="2_ycbao"]
 
 [node name="defeat" unique_id=1927603976 instance=ExtResource("1_5bdnp")]
+first_level_path = "uid://5m8pdymr8fs5"
+
+[node name="Background" parent="." index="0" unique_id=1092819048]
+texture = ExtResource("2_ycbao")

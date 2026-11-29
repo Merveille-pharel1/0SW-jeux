@@ -11,6 +11,7 @@ extends Node2D
 @export var decor_boss_close: Texture2D
 @export var decor_boss_open: Texture2D
 @export var player_camera: Camera2D
+@export_file("*.tscn") var next_level_path: String = ""
 
 var elevator_openned := false
 var road_launch := false
@@ -23,6 +24,9 @@ func _ready() -> void:
 	set_camera_bounds($CameraBounds/GroundFloor)
 	cabin.get_node("ForegroundCabin").z_index = -1
 	%Elevator/ElevatorLintel.z_index = -1
+
+	RunStats.start_level(&"Laboratory", scene_file_path)
+
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

@@ -20,12 +20,9 @@ func enter():
 	await get_tree().create_timer(respawn_delay).timeout
 
 	if is_instance_valid(player):
-		RunStats.finish_run(false, 0, player.max_health)
+		if RunStats.finish_level(false, 0, player.max_health):
 
-		get_tree().call_deferred(
-			"change_scene_to_file",
-			"res://scenes/defeat.tscn"
-		)
+			get_tree().change_scene_to_file.call_deferred("res://scenes/defeat.tscn")
 
 		# get_tree().reload_current_scene()
 

@@ -1,5 +1,12 @@
 [gd_scene format=3 uid="uid://100g6rws4qne"]
 
-[ext_resource type="PackedScene" uid="uid://barvr3f7cs8xr" path="res://scenes/end_screen.tscn" id="1_le47n"]
+[ext_resource type="PackedScene" uid="uid://barvr3f7cs8xr" path="res://scenes/end_screen.tscn" id="1"]
+[ext_resource type="Texture2D" uid="uid://dk42lrqe5o6t7" path="res://assets/sprites/ui/endings/victory.png" id="2_faxov"]
 
-[node name="Victory" unique_id=1927603976 instance=ExtResource("1_le47n")]
+[node name="Victory" unique_id=1920056608 instance=ExtResource("1")]
+victory = true
+first_level_path = "uid://5m8pdymr8fs5"
+next_level_path = "uid://iof7sml8pu2y"
+
+[node name="Background" parent="." index="0" unique_id=1092819048]
+texture = ExtResource("2_faxov")

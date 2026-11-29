@@ -36,9 +36,6 @@ func _on_player_interact() -> void :
 	var player := get_tree().get_first_node_in_group(&"player") as Node2D
 
 	if player != null:
-		RunStats.finish_run(true, player.health, player.max_health)
-		get_tree().call_deferred(
-			"change_scene_to_file",
-			"res://scenes/victory.tscn"
-		)
-		# SceneTransition.teleport_to(next_scene, player)
+		if RunStats.finish_level(true, player.health, player.max_health):
+			get_tree().change_scene_to_file.call_deferred("res://scenes/victory.tscn")
+			# SceneTransition.teleport_to(next_scene, player)

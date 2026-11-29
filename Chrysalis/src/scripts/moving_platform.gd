@@ -5,11 +5,21 @@ extends Node2D
 
 @onready var anim_body : AnimatableBody2D = $AnimatableBody2D
 
+var movement_tween: Tween
+
 func _ready() -> void:
     start_tween()
 
-func start_tween():
-    var tween = get_tree().create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS) as Tween
-    tween.set_loops().set_parallel(false)
-    tween.tween_property(anim_body, "position", offset, duration / 2)
-    tween.tween_property(anim_body, "position", Vector2.ZERO, duration)
+func start_tween() -> void:
+    if movement_tween != null and movement_tween.is_valid():
+        movement_tween.kill()
+
+    var start_position := anim_body.position
+
+    movement_tween = create_tween()
+    movement_tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+    movement_tween.set_loops()
+
+    movement_tween.tween_property(anim_body, "position", start_position + offset, duration / 2.0)
+    movement_tween.tween_property(anim_body, "position", start_position, duration)
+

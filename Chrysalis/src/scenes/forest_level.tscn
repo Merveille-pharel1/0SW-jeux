@@ -759,6 +759,7 @@ size = Vector2(12013, 20)
 
 [node name="ForestLevel" type="Node2D" unique_id=904815355]
 script = ExtResource("1_qbm50")
+next_level_path = "uid://iof7sml8pu2y"
 
 [node name="MountainParallax" type="Parallax2D" parent="." unique_id=624194685]
 z_index = -30
@@ -824,10 +825,9 @@ position = Vector2(13205, 278)
 next_scene = ExtResource("9_uwhs1")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=634700226]
-visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=914491969]
-position = Vector2(5996.5, 0)
+position = Vector2(5992, -176)
 shape = SubResource("RectangleShape2D_71xte")
 
 [node name="PauseMenu" parent="." unique_id=1255147010 instance=ExtResource("10_qbm50")]

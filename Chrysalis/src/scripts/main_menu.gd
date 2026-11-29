@@ -53,7 +53,6 @@ func _on_exit_button_pressed() -> void:
 
 func _on_play_button_pressed() -> void:
 	Audio.play_sfx(&"click")
-	RunStats.start_run()
 	SceneTransition.change_scene(forest_level)
 
 func _on_settings_button_pressed() -> void:
