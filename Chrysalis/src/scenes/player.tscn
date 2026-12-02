@@ -14,7 +14,6 @@
 [ext_resource type="Script" uid="uid://mvekywq4wult" path="res://scripts/playerStates/player_dashAttack.gd" id="9_y4r1p"]
 [ext_resource type="Script" uid="uid://dn33dgbwyjpgw" path="res://scripts/playerStates/player_fly.gd" id="10_y4r1p"]
 [ext_resource type="Script" uid="uid://cklqklvptuxbo" path="res://scripts/playerStates/player_death.gd" id="14_oprun"]
-
 [ext_resource type="PackedScene" path="res://scenes/player_hud.tscn" id="20_player_hud"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_8dlr1"]
@@ -316,4 +315,4 @@ script = ExtResource("14_oprun")
 player = NodePath("../..")
 metadata/_custom_type_script = "uid://cklqklvptuxbo"
 
-[node name="PlayerHUD" parent="." instance=ExtResource("20_player_hud")]
+[node name="PlayerHUD" parent="." unique_id=1451059162 instance=ExtResource("20_player_hud")]

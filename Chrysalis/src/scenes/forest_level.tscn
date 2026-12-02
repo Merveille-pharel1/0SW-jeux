@@ -815,7 +815,7 @@ offset = Vector2(600, 0)
 duration = 4.0
 
 [node name="AntEnnemy" parent="Environment" unique_id=1928453538 instance=ExtResource("2_tpi6n")]
-position = Vector2(309, 260)
+position = Vector2(305, 73)
 
 [node name="AntEnnemy2" parent="Environment" unique_id=65247443 instance=ExtResource("2_tpi6n")]
 position = Vector2(3646, 201)
