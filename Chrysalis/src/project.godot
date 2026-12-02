@@ -26,6 +26,13 @@ Audio="*uid://43weocea8jni"
 SceneTransition="*uid://dsoi7xubo4spf"
 RunStats="*uid://v45cp0xu1fer"
 
+[display]
+
+window/size/mode=3
+window/size/window_width_override=1152
+window/size/window_height_override=648
+window/stretch/mode="canvas_items"
+
 [global_group]
 
 player=""

@@ -43,9 +43,11 @@ func resize_switch(button: CheckButton, factor: float) -> void:
 		if image == null:
 			continue
 
+		# Ne pas modifier l’image partagée par les prochaines ouvertures.
+		image = image.duplicate() as Image
 		image.resize(
-			roundi(image.get_width() * factor),
-			roundi(image.get_height() * factor),
+			maxi(1, roundi(image.get_width() * factor)),
+			maxi(1, roundi(image.get_height() * factor)),
 			Image.INTERPOLATE_LANCZOS
 		)
 

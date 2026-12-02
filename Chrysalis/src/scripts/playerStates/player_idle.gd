@@ -6,8 +6,6 @@ var anim_player : AnimationPlayer
 
 func enter():
 	anim_player = player.get_animation_player()
-	print("ici")
-
 
 func _input(event: InputEvent) -> void:
 	handle_inputs(event)

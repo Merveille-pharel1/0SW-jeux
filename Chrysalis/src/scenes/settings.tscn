@@ -168,10 +168,10 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 80
-theme_override_constants/margin_top = 100
-theme_override_constants/margin_right = 60
-theme_override_constants/margin_bottom = 100
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 65
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 130
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=233517756]
 layout_mode = 2
@@ -180,8 +180,10 @@ layout_mode = 2
 unique_name_in_owner = true
 custom_minimum_size = Vector2(400, 400)
 layout_mode = 2
-size_flags_vertical = 0
+size_flags_vertical = 1
 theme_override_styles/panel = SubResource("StyleBoxTexture_slodc")
+size_flags_horizontal = 1
+
 
 [node name="Adornment" type="Control" parent="MarginContainer/HBoxContainer/LeftPanel" unique_id=1944021406]
 layout_mode = 2
@@ -389,8 +391,10 @@ text = "DIFFICULTÉ"
 unique_name_in_owner = true
 custom_minimum_size = Vector2(674, 400)
 layout_mode = 2
-size_flags_vertical = 0
+size_flags_vertical = 1
 theme_override_styles/panel = SubResource("StyleBoxTexture_slodc")
+size_flags_horizontal = 3
+
 
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/RightPanel" unique_id=1906877816]
 layout_mode = 2

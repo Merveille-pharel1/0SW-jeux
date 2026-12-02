@@ -21,7 +21,7 @@ var camera_bounds_tween: Tween
 func _ready() -> void:
 	boss_sprite2D.texture = decor_boss_close
 	interaction_box.set_label("Ouvrir")
-	set_camera_bounds($CameraBounds/GroundFloor)
+	set_camera_bounds($CameraBounds/GroundFloor, true)
 	cabin.get_node("ForegroundCabin").z_index = -1
 	%Elevator/ElevatorLintel.z_index = -1
 

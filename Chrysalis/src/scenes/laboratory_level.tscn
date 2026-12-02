@@ -21,6 +21,7 @@
 [ext_resource type="PackedScene" uid="uid://dymnqnbuachor" path="res://scenes/laboratory_start_portal.tscn" id="16_vx2u5"]
 [ext_resource type="Texture2D" uid="uid://dwe3il04mbgig" path="res://assets/sprites/levels/laboratory/mur.png" id="17_s41hv"]
 [ext_resource type="PackedScene" uid="uid://c3upjkxv5yhml" path="res://scenes/interaction_box.tscn" id="18_esikj"]
+[ext_resource type="Script" uid="uid://bmqlf5gknsc4l" path="res://scripts/camera_player.gd" id="19_sbauc"]
 [ext_resource type="Texture2D" uid="uid://ouavtwfdr4dd" path="res://assets/sprites/levels/laboratory/salle11-boss/03-fond-cabine.png" id="21_ocr7t"]
 [ext_resource type="Texture2D" uid="uid://c7tuovfrnnlu0" path="res://assets/sprites/levels/laboratory/salle11-boss/04-grille-avant.png" id="22_pqtx2"]
 [ext_resource type="Texture2D" uid="uid://cgonja3nep6b8" path="res://assets/sprites/levels/laboratory/salle11-boss/05-linteau-fixe.png" id="23_pqtx2"]
@@ -280,11 +281,12 @@ position = Vector2(-281, 53)
 metadata/_edit_group_ = true
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=2146041879]
-offset = Vector2(68, -152)
+position = Vector2(68, -152)
 limit_left = -627
-limit_top = -259
+limit_top = -287
 limit_right = 22652
 limit_bottom = 1974
+script = ExtResource("19_sbauc")
 
 [node name="InteractiveElements" type="Node2D" parent="." unique_id=875664259]
 
@@ -342,7 +344,7 @@ texture = ExtResource("23_pqtx2")
 [node name="GroundFloor" type="Node2D" parent="CameraBounds" unique_id=1755682845]
 
 [node name="TopLeft" type="Marker2D" parent="CameraBounds/GroundFloor" unique_id=1793401112]
-position = Vector2(-625, -130)
+position = Vector2(-533.91077, -380.47913)
 
 [node name="BottomRight" type="Marker2D" parent="CameraBounds/GroundFloor" unique_id=1218866832]
 position = Vector2(11881.633, 364.909)
@@ -358,7 +360,7 @@ position = Vector2(11881.6, 1087.419)
 [node name="Basement" type="Node2D" parent="CameraBounds" unique_id=1023091926]
 
 [node name="TopLeft" type="Marker2D" parent="CameraBounds/Basement" unique_id=1786799500]
-position = Vector2(9713.73, 1325.818)
+position = Vector2(9713.73, 1160.161)
 
 [node name="BottomRight" type="Marker2D" parent="CameraBounds/Basement" unique_id=467856894]
 position = Vector2(18145.5, 1810.161)
@@ -366,7 +368,7 @@ position = Vector2(18145.5, 1810.161)
 [node name="UpperFloor" type="Node2D" parent="CameraBounds" unique_id=61256669]
 
 [node name="TopLeft" type="Marker2D" parent="CameraBounds/UpperFloor" unique_id=1000231501]
-position = Vector2(17832.16, 602.87)
+position = Vector2(17832.16, 435.9061)
 
 [node name="BottomRight" type="Marker2D" parent="CameraBounds/UpperFloor" unique_id=1936464859]
 position = Vector2(22604.328, 1085.9061)

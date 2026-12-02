@@ -25,7 +25,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_dkfqi")
 expand_mode = 1
-stretch_mode = 6
+stretch_mode = 5
 
 [node name="ReturnButton" type="TextureButton" parent="." unique_id=1519168913]
 unique_name_in_owner = true
