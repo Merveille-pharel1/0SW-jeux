@@ -187,7 +187,6 @@ position = Vector2(21338, 725)
 texture = ExtResource("13_qgafj")
 
 [node name="WallParallax" type="Parallax2D" parent="Parallax" unique_id=1808054339]
-visible = false
 
 [node name="Icon" type="Sprite2D" parent="Parallax/WallParallax" unique_id=453835503]
 z_index = -15
@@ -283,7 +282,7 @@ metadata/_edit_group_ = true
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=2146041879]
 position = Vector2(68, -152)
 limit_left = -627
-limit_top = -287
+limit_top = -259
 limit_right = 22652
 limit_bottom = 1974
 script = ExtResource("19_sbauc")
@@ -344,7 +343,7 @@ texture = ExtResource("23_pqtx2")
 [node name="GroundFloor" type="Node2D" parent="CameraBounds" unique_id=1755682845]
 
 [node name="TopLeft" type="Marker2D" parent="CameraBounds/GroundFloor" unique_id=1793401112]
-position = Vector2(-533.91077, -380.47913)
+position = Vector2(-533.911, -360.479)
 
 [node name="BottomRight" type="Marker2D" parent="CameraBounds/GroundFloor" unique_id=1218866832]
 position = Vector2(11881.633, 364.909)
@@ -352,15 +351,15 @@ position = Vector2(11881.633, 364.909)
 [node name="Shaft" type="Node2D" parent="CameraBounds" unique_id=426180291]
 
 [node name="TopLeft" type="Marker2D" parent="CameraBounds/Shaft" unique_id=1815053792]
-position = Vector2(9713.736, 672.707)
+position = Vector2(9779.73, 672.707)
 
 [node name="BottomRight" type="Marker2D" parent="CameraBounds/Shaft" unique_id=1841797490]
-position = Vector2(11881.6, 1087.419)
+position = Vector2(11950, 1087.419)
 
 [node name="Basement" type="Node2D" parent="CameraBounds" unique_id=1023091926]
 
 [node name="TopLeft" type="Marker2D" parent="CameraBounds/Basement" unique_id=1786799500]
-position = Vector2(9713.73, 1160.161)
+position = Vector2(9779.73, 1120.161)
 
 [node name="BottomRight" type="Marker2D" parent="CameraBounds/Basement" unique_id=467856894]
 position = Vector2(18145.5, 1810.161)
@@ -368,7 +367,7 @@ position = Vector2(18145.5, 1810.161)
 [node name="UpperFloor" type="Node2D" parent="CameraBounds" unique_id=61256669]
 
 [node name="TopLeft" type="Marker2D" parent="CameraBounds/UpperFloor" unique_id=1000231501]
-position = Vector2(17832.16, 435.9061)
+position = Vector2(17898, 370)
 
 [node name="BottomRight" type="Marker2D" parent="CameraBounds/UpperFloor" unique_id=1936464859]
 position = Vector2(22604.328, 1085.9061)
@@ -399,6 +398,13 @@ shape = SubResource("RectangleShape2D_own0s")
 unique_name_in_owner = true
 z_index = 10
 position = Vector2(18044.5, 940.00006)
+scale = Vector2(0.673652, 0.8620692)
+texture = ExtResource("25_8dlr1")
+
+[node name="ExitFloorSprite2" type="Sprite2D" parent="." unique_id=788352894]
+unique_name_in_owner = true
+z_index = 9
+position = Vector2(18044.5, 986)
 scale = Vector2(0.673652, 0.8620692)
 texture = ExtResource("25_8dlr1")
 

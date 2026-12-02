@@ -6,6 +6,8 @@ extends Camera2D
 @export var window_zoom: float = 1.0
 @export var large_screen_zoom: float = 0.8
 
+signal zoom_changed
+
 
 func _ready() -> void:
 	get_window().size_changed.connect(_update_zoom)
@@ -13,19 +15,17 @@ func _ready() -> void:
 
 
 func _update_zoom() -> void:
-	var window_height := float(get_window().size.y)
-
 	var progression := clampf(
-		(window_height - reference_height)
+		(float(get_window().size.y) - reference_height)
 		/ maxf(large_screen_height - reference_height, 1.0),
 		0.0,
 		1.0
 	)
 
-	var zoom_value := lerpf(
+	zoom = Vector2.ONE * lerpf(
 		window_zoom,
 		large_screen_zoom,
 		progression
 	)
-
-	zoom = Vector2.ONE * zoom_value
+	
+	zoom_changed.emit()
