@@ -809,15 +809,12 @@ duration = 4.0
 
 [node name="AntEnnemy" parent="Environment" unique_id=1928453538 instance=ExtResource("2_tpi6n")]
 position = Vector2(309, 260)
-ennemy_type = &""
 
 [node name="AntEnnemy2" parent="Environment" unique_id=65247443 instance=ExtResource("2_tpi6n")]
 position = Vector2(3646, 201)
-ennemy_type = &""
 
 [node name="AntEnnemy3" parent="Environment" unique_id=2095605302 instance=ExtResource("2_tpi6n")]
 position = Vector2(12128, 324)
-ennemy_type = &""
 
 [node name="Portal" parent="Environment" unique_id=2055798605 instance=ExtResource("8_4fxds")]
 z_index = -1

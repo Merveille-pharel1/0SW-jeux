@@ -6,10 +6,10 @@
 [ext_resource type="PackedScene" uid="uid://cu0o27q1mndvm" path="res://scenes/enemy_health_bar_root.tscn" id="2_gm5vn"]
 [ext_resource type="PackedScene" uid="uid://dbkd147286e86" path="res://scenes/hitbox.tscn" id="3_n4lfa"]
 [ext_resource type="PackedScene" uid="uid://dlhx7v8p5skdf" path="res://scenes/hurtbox.tscn" id="4_batjq"]
-[ext_resource type="Script" uid="uid://bgypf1i2wu30h" path="res://scripts/EnnemiesStates/AntStates/ant_attack.gd" id="4_hkdl5"]
-[ext_resource type="Script" uid="uid://dpn22j3ffxi6u" path="res://scripts/EnnemiesStates/AntStates/ant_chase.gd" id="5_svqgc"]
-[ext_resource type="Script" uid="uid://b5pwt83vfrgqi" path="res://scripts/EnnemiesStates/AntStates/ant_death.gd" id="6_gm5vn"]
-[ext_resource type="Script" uid="uid://beahysgbn8vl5" path="res://scripts/EnnemiesStates/AntStates/ant_patrol.gd" id="7_nuyak"]
+[ext_resource type="Script" uid="uid://bgypf1i2wu30h" path="res://scripts/EnemiesStates/enemy_attack.gd" id="4_hkdl5"]
+[ext_resource type="Script" uid="uid://dpn22j3ffxi6u" path="res://scripts/EnemiesStates/enemy_chase.gd" id="5_svqgc"]
+[ext_resource type="Script" uid="uid://b5pwt83vfrgqi" path="res://scripts/EnemiesStates/enemy_death.gd" id="6_gm5vn"]
+[ext_resource type="Script" uid="uid://beahysgbn8vl5" path="res://scripts/EnemiesStates/enemy_patrol.gd" id="7_nuyak"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_f1ej7"]
 resource_local_to_scene = true
