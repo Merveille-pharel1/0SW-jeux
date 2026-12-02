@@ -27,8 +27,10 @@ func _ready() -> void:
 	next_button.visible = victory and not next_level_path.is_empty()
 
 	if victory:
+		Audio.play_music(&"VictoryAudio", 0)
 		_show_results()
 	else:
+		Audio.play_music(&"DefeatAudio", 0)
 		# La défaite utilise le même groupe de boutons, dans le panneau.
 		buttons.reparent(%Content, false)
 		buttons.vertical = true

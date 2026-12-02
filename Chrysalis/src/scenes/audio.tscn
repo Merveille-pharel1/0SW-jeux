@@ -25,4 +25,5 @@ bus = &"Music"
 
 [node name="DefeatAudio" type="AudioStreamPlayer" parent="Musics" unique_id=51277751]
 stream = ExtResource("5_8kkbo")
+volume_db = 2.736
 bus = &"Music"

@@ -5,6 +5,7 @@ extends Node2D
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	RunStats.start_level(&"Forest", scene_file_path, next_level_path)
+	Audio.play_sfx(&"teleport")
 	Audio.play_music(&"ForestAudio", 8)
 
 

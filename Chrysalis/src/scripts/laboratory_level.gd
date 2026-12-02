@@ -21,6 +21,8 @@ var original_camera_bounds: Dictionary = {}
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	Audio.play_sfx(&"teleport")
+
 	boss_sprite2D.texture = decor_boss_close
 	interaction_box.set_label("Ouvrir")
 
@@ -35,6 +37,7 @@ func _ready() -> void:
 	%Elevator/ElevatorLintel.z_index = -1
 
 	RunStats.start_level(&"Laboratory", scene_file_path)
+	Audio.play_music(&"ForestAudio", 8)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -196,17 +199,6 @@ func _update_camera_markers() -> void:
 			original.end.y
 		)
 		
-		# Conserver la limite supérieure initiale.
-		# top_left.global_position = Vector2(
-		# 	original.position.x - extra_width / 2.0,
-		# 	original.position.y
-		# )
-
-		# # Ajouter la hauteur nécessaire vers le bas.
-		# bottom_right.global_position = Vector2(
-		# 	original.end.x + extra_width / 2.0,
-		# 	original.position.y + required_height
-		# )
 
 func _on_camera_zoom_changed() -> void:
 	_update_camera_markers()

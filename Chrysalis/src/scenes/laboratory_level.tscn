@@ -21,6 +21,7 @@
 [ext_resource type="PackedScene" uid="uid://dymnqnbuachor" path="res://scenes/laboratory_start_portal.tscn" id="16_vx2u5"]
 [ext_resource type="Texture2D" uid="uid://dwe3il04mbgig" path="res://assets/sprites/levels/laboratory/mur.png" id="17_s41hv"]
 [ext_resource type="PackedScene" uid="uid://c3upjkxv5yhml" path="res://scenes/interaction_box.tscn" id="18_esikj"]
+[ext_resource type="PackedScene" uid="uid://ce17gx5ja5pnb" path="res://scenes/kill_zone.tscn" id="18_y4xmc"]
 [ext_resource type="Script" uid="uid://bmqlf5gknsc4l" path="res://scripts/camera_player.gd" id="19_sbauc"]
 [ext_resource type="Texture2D" uid="uid://ouavtwfdr4dd" path="res://assets/sprites/levels/laboratory/salle11-boss/03-fond-cabine.png" id="21_ocr7t"]
 [ext_resource type="Texture2D" uid="uid://c7tuovfrnnlu0" path="res://assets/sprites/levels/laboratory/salle11-boss/04-grille-avant.png" id="22_pqtx2"]
@@ -84,6 +85,8 @@ size = Vector2(4720.75, 80)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u7c4r"]
 size = Vector2(31, 703)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_jckq6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ocr7t"]
 size = Vector2(95, 60.204224)
@@ -274,6 +277,12 @@ shape = SubResource("RectangleShape2D_u7c4r")
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Terrain" unique_id=898264701]
 position = Vector2(11206.211, 179.02934)
 polygon = PackedVector2Array(-1.2109375, -2.0293427, 59.789063, -115.02934, 128.78906, -113.02934, 137.78906, -101.02934, 75.78906, 35.970657, 55.789063, 36.970657)
+
+[node name="KillZone" parent="Terrain" unique_id=598419466 instance=ExtResource("18_y4xmc")]
+position = Vector2(12827.857, 1810.5464)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/KillZone" unique_id=1247064309]
+shape = SubResource("WorldBoundaryShape2D_jckq6")
 
 [node name="Player" parent="." unique_id=1626296191 instance=ExtResource("1_3dmh2")]
 position = Vector2(-281, 53)

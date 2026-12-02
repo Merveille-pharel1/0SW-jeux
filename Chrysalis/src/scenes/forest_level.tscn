@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://iof7sml8pu2y" path="res://scenes/laboratory_level.tscn" id="9_uwhs1"]
 [ext_resource type="PackedScene" uid="uid://ccskppbt0287x" path="res://scenes/moving_platform.tscn" id="10_adhun"]
 [ext_resource type="PackedScene" uid="uid://c27f61xgwp0y3" path="res://scenes/pause_menu.tscn" id="10_qbm50"]
+[ext_resource type="PackedScene" uid="uid://ce17gx5ja5pnb" path="res://scenes/kill_zone.tscn" id="13_4fxds"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_0hol4"]
 shader = ExtResource("2_adhun")
@@ -758,6 +759,8 @@ sources/0 = SubResource("TileSetAtlasSource_fws66")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_71xte"]
 size = Vector2(12013, 20)
 
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_jckq6"]
+
 [node name="ForestLevel" type="Node2D" unique_id=904815355]
 script = ExtResource("1_qbm50")
 next_level_path = "uid://iof7sml8pu2y"
@@ -832,3 +835,9 @@ position = Vector2(5992, -176)
 shape = SubResource("RectangleShape2D_71xte")
 
 [node name="PauseMenu" parent="." unique_id=1255147010 instance=ExtResource("10_qbm50")]
+
+[node name="KillZone" parent="." unique_id=598419466 instance=ExtResource("13_4fxds")]
+position = Vector2(2499.3164, 493.7859)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="KillZone" unique_id=769346407]
+shape = SubResource("WorldBoundaryShape2D_jckq6")
