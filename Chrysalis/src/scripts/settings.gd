@@ -146,9 +146,33 @@ func _configure_binding_navigation() -> void:
 	for row_index in range(rows.size()):
 		var row: Array = rows[row_index]
 
+		var first_button: Button = row[0]
+		var label: Label = first_button.get_parent().get_parent().get_child(0) as Label
+
+		# Depuis le label : droite vers la commande, gauche vers la catégorie.
+		label.focus_neighbor_right = label.get_path_to(first_button)
+		label.focus_neighbor_left = label.get_path_to(tab)
+		label.focus_next = label.get_path_to(first_button)
+		label.focus_previous = label.get_path_to(tab)
+
+		# Haut et bas permettent de parcourir les noms des commandes.
+		var label_up: Control = gamepad
+		var label_down: Control = return_button
+
+		if row_index > 0:
+			var above_button: Button = rows[row_index - 1][0]
+			label_up = above_button.get_parent().get_parent().get_child(0) as Control
+
+		if row_index + 1 < rows.size():
+			var below_button: Button = rows[row_index + 1][0]
+			label_down = below_button.get_parent().get_parent().get_child(0) as Control
+
+		label.focus_neighbor_top = label.get_path_to(label_up)
+		label.focus_neighbor_bottom = label.get_path_to(label_down)
+
 		for column in range(row.size()):
 			var button: Button = row[column]
-			var left: Control = row[column - 1] if column > 0 else tab
+			var left: Control = row[column - 1] if column > 0 else label
 			var right: Control = row[column + 1] if column + 1 < row.size() else button
 			var up: Control = gamepad
 			var down: Control = return_button
@@ -164,8 +188,7 @@ func _configure_binding_navigation() -> void:
 			button.focus_neighbor_right = button.get_path_to(right)
 			button.focus_neighbor_top = button.get_path_to(up)
 			button.focus_neighbor_bottom = button.get_path_to(down)
-
-			button.focus_previous = button.get_path_to(row[column - 1] if column > 0 else up)
+			button.focus_previous = button.get_path_to(left)
 			button.focus_next = button.get_path_to(row[column + 1] if column + 1 < row.size() else down)
 
 

@@ -6,19 +6,19 @@ var anim_player : AnimationPlayer
 
 func enter():
 	anim_player = player.get_animation_player()
+	print("ici")
 
 
 func _input(event: InputEvent) -> void:
 	handle_inputs(event)
 
 func handle_inputs(input_event: InputEvent) -> void :
-	var dir : float = Input.get_axis("move_left", "move_right")
 
-	if dir != 0:
-		if player._state_machine.current_state == self:
-			player.change_direction(dir)
-			
-		Transitioned.emit(self, "PlayerRun")
+	if player._state_machine.current_state != self:
+		return
+
+	if input_event.is_echo():
+		return
 
 	if Input.is_action_just_pressed("jump") and player.is_on_floor():
 		Transitioned.emit(self, "PlayerJump")
@@ -31,6 +31,14 @@ func handle_inputs(input_event: InputEvent) -> void :
 
 	if Input.is_action_just_pressed("toggle_fly"):
 		Transitioned.emit(self, "PlayerFly")
+
+	var dir : float = Input.get_axis("move_left", "move_right")
+
+	if dir != 0:
+		if player._state_machine.current_state == self:
+			player.change_direction(dir)
+			
+		Transitioned.emit(self, "PlayerRun")
 
 
 func physics_update(delta: float) -> void:

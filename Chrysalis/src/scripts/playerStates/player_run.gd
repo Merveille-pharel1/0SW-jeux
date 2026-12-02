@@ -13,7 +13,12 @@ func _input(event: InputEvent) -> void:
 	handle_inputs(event)
 
 func handle_inputs(input_event: InputEvent) -> void :
-	dir = Input.get_axis("move_left", "move_right")
+
+	if player._state_machine.current_state != self:
+		return
+
+	if input_event.is_echo():
+		return
 
 	if Input.is_action_just_pressed("jump") and player.is_on_floor():
 		Transitioned.emit(self, "PlayerJump")
@@ -25,7 +30,9 @@ func handle_inputs(input_event: InputEvent) -> void :
 		Transitioned.emit(self, "PlayerDashAttack")
 
 	if Input.is_action_just_pressed("toggle_fly"):
-		Transitioned.emit(self, "PlayerFly")	
+		Transitioned.emit(self, "PlayerFly")
+
+	dir = Input.get_axis("move_left", "move_right")
 
 func physics_update(delta: float) -> void:
 

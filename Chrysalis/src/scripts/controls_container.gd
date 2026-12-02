@@ -110,6 +110,24 @@ func showControls(arrayControls: Array, type: String) -> void:
 		var label = Label.new()
 		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		label.text = str(action)
+
+		label.focus_mode = Control.FOCUS_ALL
+
+		var padding := StyleBoxEmpty.new()
+		padding.content_margin_top = 6
+		padding.content_margin_bottom = 6
+
+		label.add_theme_stylebox_override("normal", padding)
+
+		# Rend le focus visible sur le nom de la commande.
+		label.focus_entered.connect(func():
+			label.add_theme_color_override("font_color", Color("#70EFFF"))
+			$ScrollContainer.scroll_horizontal = 0
+		)
+
+		label.focus_exited.connect(func():
+			label.remove_theme_color_override("font_color")
+		)
 		controlContainer.add_child(label)
 
 		var eventsContainer = HBoxContainer.new()
