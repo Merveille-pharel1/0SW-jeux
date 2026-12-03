@@ -125,9 +125,6 @@ func can_attack_player() -> bool:
 	var offset := target.global_position - global_position
 	var player_is_in_front := offset.x * direction >= 0.0
 	
-	if is_boss:
-		print("off ", offset.length())
-		print("rang ", attack_range)
 	return (
 		player_is_in_front
 		and offset.length() <= attack_range
@@ -210,7 +207,6 @@ func receive_hit(amount: int) -> void:
 		play_damage_flash()
 
 	if not sees_player():
-		print(_state_machine.current_state.name)
 		change_direction()
 
 	hit_received.emit(amount)

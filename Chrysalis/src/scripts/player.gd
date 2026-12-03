@@ -6,6 +6,9 @@ extends CharacterBody2D
 @onready var _state_machine = $StateMachine
 @onready var hitbox: Hitbox = $PlayerHitbox
 @onready var hurtbox: Hurtbox = $PlayerHurtbox
+@onready var aerialFront: Marker2D = $AerialFrontPosition
+@onready var aerialBack: Marker2D = $AerialBackPosition
+
 
 @export var max_health: int = 100
 
@@ -58,6 +61,15 @@ func _physics_process(delta: float) -> void:
 
 func get_animation_player() -> AnimationPlayer:
 	return _animation_player
+
+
+func get_front_position() -> Vector2:
+	return aerialFront.global_position
+
+
+func get_back_position() -> Vector2:
+	return aerialBack.global_position
+
 
 func receive_hit(amount: int) -> void:
 	if health <= 0 or amount <= 0:

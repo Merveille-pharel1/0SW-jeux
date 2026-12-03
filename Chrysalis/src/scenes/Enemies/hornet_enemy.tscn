@@ -127,6 +127,7 @@ size = Vector2(29, 52)
 [node name="HornetEnemy" unique_id=1928453538 instance=ExtResource("1_281q1")]
 ennemy_type = "Aerial"
 max_health = 50
+attack_range = 90.0
 lose_player_distance = 440.0
 patrol_radius = 230.0
 enemy_size_multiplier = 1.15

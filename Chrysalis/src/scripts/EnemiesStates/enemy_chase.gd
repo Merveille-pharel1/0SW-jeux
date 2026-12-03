@@ -30,7 +30,6 @@ func physics_update(delta: float) -> void:
 	var offset := target.global_position - ennemy.global_position
 
 	if offset.length() > ennemy.lose_player_distance:
-		print("offset")
 		Transitioned.emit(self, "EnnemyPatrol")
 		return
 
@@ -48,7 +47,6 @@ func physics_update(delta: float) -> void:
 		time_without_sight += delta
 
 	if time_without_sight >= lose_sight_delay:
-		print("time_whithout")
 		Transitioned.emit(self, "EnnemyPatrol")
 		return
 
@@ -65,7 +63,18 @@ func physics_update(delta: float) -> void:
 			return
 
 	if ennemy.is_aerial():
-		ennemy.velocity = offset.normalized() * chase_speed
+
+		var front := ennemy.get_player().get_front_position()
+		var back := ennemy.get_player().get_back_position()
+		
+		var firstTarget = front if ennemy.global_position.distance_to(front) < ennemy.global_position.distance_to(back) else back
+		var firstOffset = firstTarget - ennemy.global_position
+		
+		if firstOffset.length() > ennemy.attack_range:
+			ennemy.velocity = firstOffset.normalized() * chase_speed
+		else:
+			ennemy.velocity = offset.normalized() * chase_speed
+
 	else:
 		ennemy.velocity.x = signf(offset.x) * chase_speed
 

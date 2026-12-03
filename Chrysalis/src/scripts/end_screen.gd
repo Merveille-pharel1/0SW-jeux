@@ -65,7 +65,6 @@ func _ready() -> void:
 			button.focus_neighbor_bottom = next
 
 	visible_buttons[0].grab_focus()
-	print(next_level_path)
 
 
 func _show_results() -> void:

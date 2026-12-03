@@ -136,6 +136,7 @@ size = Vector2(50, 55)
 
 [node name="BeetleEnemy" unique_id=1928453538 instance=ExtResource("1_cvemw")]
 ennemy_type = "Aerial"
+attack_range = 135.0
 lose_player_distance = 400.0
 patrol_radius = 180.0
 detection_radius = 270.0

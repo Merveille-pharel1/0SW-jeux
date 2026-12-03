@@ -316,3 +316,9 @@ player = NodePath("../..")
 metadata/_custom_type_script = "uid://cklqklvptuxbo"
 
 [node name="PlayerHUD" parent="." unique_id=1451059162 instance=ExtResource("20_player_hud")]
+
+[node name="AerialFrontPosition" type="Marker2D" parent="." unique_id=968378162]
+position = Vector2(92.98, 0)
+
+[node name="AerialBackPosition" type="Marker2D" parent="." unique_id=1130694693]
+position = Vector2(-72.919, 0)

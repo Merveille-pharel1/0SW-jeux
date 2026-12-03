@@ -126,6 +126,7 @@ size = Vector2(30.600677, 56)
 [node name="GeometerMoth" unique_id=1928453538 instance=ExtResource("1_hq7rc")]
 ennemy_type = "Aerial"
 max_health = 175
+attack_range = 128.0
 lose_player_distance = 500.0
 patrol_radius = 260.0
 detection_radius = 340.0
@@ -156,7 +157,7 @@ recovery_delay = 1.2
 
 [node name="EnnemyChase" parent="StateMachine" parent_id_path=PackedInt32Array(532768462) index="1" unique_id=1625240294 node_paths=PackedStringArray("ennemy")]
 ennemy = NodePath("../..")
-chase_speed = 175.0
+chase_speed = 190.0
 lose_sight_delay = 1.1
 
 [node name="EnnemyDeath" parent="StateMachine" parent_id_path=PackedInt32Array(532768462) index="2" unique_id=999997135 node_paths=PackedStringArray("ennemy")]
@@ -164,7 +165,7 @@ ennemy = NodePath("../..")
 
 [node name="EnnemyPatrol" parent="StateMachine" parent_id_path=PackedInt32Array(532768462) index="3" unique_id=1838267013 node_paths=PackedStringArray("ennemy")]
 ennemy = NodePath("../..")
-move_speed = 65.0
+move_speed = 90.0
 reaction_delay = 0.35
 
 [node name="PlayerDetector" parent="." index="5" unique_id=918879480]
