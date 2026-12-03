@@ -9,6 +9,7 @@ var anim_ennemy : AnimationPlayer
 var time_without_sight: float = 0.0
 
 func enter():
+	print("chase")
 	time_without_sight = 0.0
 	ennemy.get_animation_player().play("Patrol")
 
@@ -29,11 +30,14 @@ func physics_update(delta: float) -> void:
 	var offset := target.global_position - ennemy.global_position
 
 	if offset.length() > ennemy.lose_player_distance:
+		print("offset")
 		Transitioned.emit(self, "EnnemyPatrol")
 		return
 
 	ennemy.face_player()
-
+	if ennemy.is_boss:
+		print(ennemy.can_attack_player())
+		
 	if ennemy.can_attack_player():
 		Transitioned.emit(self, "EnnemyAttack")
 		return
@@ -44,13 +48,21 @@ func physics_update(delta: float) -> void:
 		time_without_sight += delta
 
 	if time_without_sight >= lose_sight_delay:
+		print("time_whithout")
 		Transitioned.emit(self, "EnnemyPatrol")
 		return
 
 	if not ennemy.has_ground_ahead() or ennemy.is_on_wall():
-		ennemy.change_direction()
-		Transitioned.emit(self, "EnnemyPatrol")
-		return
+		if ennemy.is_on_wall():
+			var wall := ennemy.get_wall()
+			if wall != null and wall != ennemy.get_player():
+				ennemy.change_direction()
+				Transitioned.emit(self, "EnnemyPatrol")
+				return
+		else:
+			ennemy.change_direction()
+			Transitioned.emit(self, "EnnemyPatrol")
+			return
 
 	if ennemy.is_aerial():
 		ennemy.velocity = offset.normalized() * chase_speed

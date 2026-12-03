@@ -5,6 +5,7 @@ extends BaseState
 var anim_ennemy : AnimationPlayer
 
 func enter():
+	print("death")
 	anim_ennemy = ennemy.get_animation_player()
 
 	ennemy.velocity = Vector2.ZERO

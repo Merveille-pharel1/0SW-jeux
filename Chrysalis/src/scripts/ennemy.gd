@@ -27,6 +27,7 @@ extends CharacterBody2D
 
 signal hit_received(amount: int)
 
+
 var player: Player
 var health: int
 var pending_damage: int = 0
@@ -123,7 +124,10 @@ func can_attack_player() -> bool:
 
 	var offset := target.global_position - global_position
 	var player_is_in_front := offset.x * direction >= 0.0
-
+	
+	if is_boss:
+		print("off ", offset.length())
+		print("rang ", attack_range)
 	return (
 		player_is_in_front
 		and offset.length() <= attack_range
@@ -150,6 +154,20 @@ func has_ground_ahead() -> bool:
 		return true
 
 	return _floor_detector.is_colliding()
+
+
+func get_wall() -> Node2D:
+	if not is_on_wall():
+		return null
+
+	for i in range(get_slide_collision_count()):
+		var collision := get_slide_collision(i)
+
+		# Une normale principalement horizontale indique un mur.
+		if absf(collision.get_normal().x) > 0.7:
+			return collision.get_collider() as Node2D
+
+	return null
 
 
 func change_direction() -> void:
@@ -192,6 +210,7 @@ func receive_hit(amount: int) -> void:
 		play_damage_flash()
 
 	if not sees_player():
+		print(_state_machine.current_state.name)
 		change_direction()
 
 	hit_received.emit(amount)

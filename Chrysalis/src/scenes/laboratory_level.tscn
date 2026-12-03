@@ -438,7 +438,7 @@ detection_radius = 300.0
 
 [node name="GeometerMoth" parent="Enemies" unique_id=2025858629 instance=ExtResource("27_wog3w")]
 position = Vector2(13522, 1307)
-max_health = 100
+max_health = 130
 lose_player_distance = 350.0
 patrol_radius = 300.0
 detection_radius = 300.0
@@ -468,6 +468,11 @@ position = Vector2(17427, 1389)
 
 [node name="AntEnnemy" parent="Enemies" unique_id=792501759 instance=ExtResource("35_2jree")]
 position = Vector2(10017, 1538)
+max_health = 120
+
+[node name="EndMarker" type="Marker2D" parent="." unique_id=2086519105]
+unique_name_in_owner = true
+position = Vector2(17758.787, 1524.2076)
 
 [connection signal="interact" from="InteractiveElements/InteractionBox" to="." method="_on_interaction_box_interact"]
 [connection signal="body_entered" from="InteractiveElements/Elevator/BoardingZone" to="." method="_on_boarding_zone_body_entered"]

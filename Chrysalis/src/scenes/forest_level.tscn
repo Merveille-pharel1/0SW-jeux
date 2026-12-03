@@ -824,7 +824,8 @@ next_scene = ExtResource("9_uwhs1")
 
 [node name="AntEnnemy" parent="Environment/Enemies" unique_id=2095605302 instance=ExtResource("2_tpi6n")]
 position = Vector2(11966, 53)
-max_health = 100
+max_health = 150
+attack_range = 200.0
 lose_player_distance = 350.0
 patrol_radius = 300.0
 detection_radius = 300.0
@@ -853,3 +854,7 @@ position = Vector2(2499.3164, 493.7859)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="KillZone" unique_id=769346407]
 shape = SubResource("WorldBoundaryShape2D_jckq6")
+
+[node name="EndMarker" type="Marker2D" parent="." unique_id=1091903314]
+unique_name_in_owner = true
+position = Vector2(12631.909, 248.59308)

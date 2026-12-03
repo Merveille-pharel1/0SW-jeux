@@ -7,6 +7,7 @@ extends Node2D
 @onready var arrival_cabin: Marker2D = %Elevator/ArrivalCabin
 @onready var floor_exit: Marker2D = %Elevator/FloorExit
 @onready var player: Player = $Player
+@onready var destination : Marker2D = %EndMarker
 
 @export var decor_boss_close: Texture2D
 @export var decor_boss_open: Texture2D
@@ -40,9 +41,12 @@ func _ready() -> void:
 	Audio.play_music(&"ForestAudio", 8)
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("finish_level") and not event.is_echo():
+		player.velocity = Vector2.ZERO
+		player.global_position = destination.global_position
+		get_viewport().set_input_as_handled()
 
 
 func _on_interaction_box_interact() -> void:

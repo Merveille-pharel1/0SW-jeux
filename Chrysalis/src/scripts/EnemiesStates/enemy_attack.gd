@@ -13,6 +13,7 @@ var anim_ennemy : AnimationPlayer
 var elapsedTime : float = 0.0
 
 func enter() -> void:
+	print("attack")
 	anim_ennemy = ennemy.get_animation_player()
 	ennemy.velocity.x = 0.0
 	if ennemy.is_aerial():

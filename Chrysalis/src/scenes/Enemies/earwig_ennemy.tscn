@@ -164,7 +164,7 @@ position = Vector2(0, 21)
 target_position = Vector2(-200, 0)
 
 [node name="FloorDectector" parent="." index="6" unique_id=1191371614]
-target_position = Vector2(-65, 66)
+target_position = Vector2(-119, 64)
 
 [node name="EnnemyHitbox" parent="." index="7" unique_id=38431740]
 position = Vector2(-44, 3)
