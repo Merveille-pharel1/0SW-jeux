@@ -472,7 +472,7 @@ max_health = 120
 
 [node name="EndMarker" type="Marker2D" parent="." unique_id=2086519105]
 unique_name_in_owner = true
-position = Vector2(11526.513, 156.3786)
+position = Vector2(21710.367, 730.7743)
 
 [connection signal="interact" from="InteractiveElements/InteractionBox" to="." method="_on_interaction_box_interact"]
 [connection signal="body_entered" from="InteractiveElements/Elevator/BoardingZone" to="." method="_on_boarding_zone_body_entered"]

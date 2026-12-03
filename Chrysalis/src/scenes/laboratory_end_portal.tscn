@@ -31,7 +31,7 @@ position = Vector2(0.5, -9)
 shape = SubResource("RectangleShape2D_jckq6")
 
 [node name="InteractionBox" parent="." unique_id=1358225124 instance=ExtResource("4_av3x7")]
-position = Vector2(-8, -214)
+position = Vector2(-8, 24)
 collision_size = Vector2(354, 451.5)
 
 [connection signal="body_entered" from="ProximityZone" to="." method="_on_proximity_zone_body_entered"]

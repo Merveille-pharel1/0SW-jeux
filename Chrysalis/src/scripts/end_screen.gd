@@ -2,6 +2,7 @@ extends Control
 
 @export var victory := false
 @export_file("*.tscn") var main_menu_path := "res://scenes/main_menu.tscn"
+@export_file("*.tscn") var first_level_path := "res://scenes/forest_level.tscn"
 
 @onready var buttons: BoxContainer = %Buttons
 @onready var next_button: Button = %NextLevelButton
@@ -24,7 +25,13 @@ func _ready() -> void:
 	%Title.text = "VICTOIRE" if victory else "DÉFAITE"
 	%Message.text = "Niveau terminé" if victory else "L’aventure de Noé s’arrête ici."
 	%Results.visible = victory
-	next_button.visible = victory and not next_level_path.is_empty()
+	
+	next_button.visible = victory
+
+	if next_level_path.is_empty():
+		next_button.text = "Recommencer le jeu"
+	else:
+		next_button.text = "Niveau suivant"
 
 	if victory:
 		Audio.play_music(&"VictoryAudio", 0)
@@ -36,7 +43,9 @@ func _ready() -> void:
 		buttons.vertical = true
 		%Content.alignment = BoxContainer.ALIGNMENT_CENTER
 
-	next_button.pressed.connect(_change_scene.bind(next_level_path))
+	var destination := first_level_path if next_level_path.is_empty() else next_level_path
+	
+	next_button.pressed.connect(_change_scene.bind(destination))
 	restart_button.pressed.connect(_change_scene.bind(current_level_path))
 	menu_button.pressed.connect(_change_scene.bind(main_menu_path))
 	quit_button.pressed.connect(_quit)

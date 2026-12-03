@@ -29,13 +29,8 @@ func _on_proximity_zone_body_exited(body: Node2D) -> void:
 			sparks.emitting = false;
 
 func _on_player_interact() -> void :
-	if next_scene == null:
-		print("Pas de prochaine scène assignée")
-		return
-
 	var player := get_tree().get_first_node_in_group(&"player") as Node2D
 
 	if player != null:
 		if RunStats.finish_level(true, player.health, player.max_health):
 			get_tree().change_scene_to_file.call_deferred("res://scenes/victory.tscn")
-			# SceneTransition.teleport_to(next_scene, player)

@@ -46,6 +46,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("finish_level") and not event.is_echo():
 		player.velocity = Vector2.ZERO
 		player.global_position = destination.global_position
+		%ExitFloorSprite.visible = false
+		%ExitFloorSprite2.visible = false
+		_on_upper_area_body_entered(player)
 		get_viewport().set_input_as_handled()
 
 
