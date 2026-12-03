@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bx0jbwr24jyn1"]
+
+[ext_resource type="Script" uid="uid://cn4def7j61lnc" path="res://scripts/lepidos/lepidos_preview.gd" id="1_4qf7e"]
+[ext_resource type="PackedScene" uid="uid://5fa1scaw8d80" path="res://scenes/lepidos/lepidos_panel.tscn" id="2"]
+
+[node name="LepidosPreview" type="CanvasLayer" unique_id=141046191]
+script = ExtResource("1_4qf7e")
+
+[node name="LepidosPanel" parent="." unique_id=784936345 instance=ExtResource("2")]

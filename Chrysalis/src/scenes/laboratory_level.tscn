@@ -34,6 +34,7 @@
 [ext_resource type="PackedScene" uid="uid://bc2qjah2k64tx" path="res://scenes/Enemies/assassin_bug_ennemy.tscn" id="28_x0sxu"]
 [ext_resource type="PackedScene" uid="uid://c27f61xgwp0y3" path="res://scenes/pause_menu.tscn" id="29_gg7bu"]
 [ext_resource type="PackedScene" uid="uid://cv3bu2oh4pxq4" path="res://scenes/Enemies/ant_ennemy.tscn" id="35_2jree"]
+[ext_resource type="PackedScene" uid="uid://bu5bai11alidr" path="res://scenes/lepidos/lepidos_document.tscn" id="35_na0vg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jckq6"]
 size = Vector2(11493, 135)
@@ -473,6 +474,10 @@ max_health = 120
 [node name="EndMarker" type="Marker2D" parent="." unique_id=2086519105]
 unique_name_in_owner = true
 position = Vector2(21710.367, 730.7743)
+
+[node name="LepidosDocument" parent="." unique_id=1353796768 instance=ExtResource("35_na0vg")]
+z_index = -1
+position = Vector2(21727, 840)
 
 [connection signal="interact" from="InteractiveElements/InteractionBox" to="." method="_on_interaction_box_interact"]
 [connection signal="body_entered" from="InteractiveElements/Elevator/BoardingZone" to="." method="_on_boarding_zone_body_entered"]
