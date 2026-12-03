@@ -14,10 +14,10 @@ func enter():
 func _input(event: InputEvent) -> void:
 	handle_inputs(event)
 
-func handle_inputs(input_event: InputEvent) -> void :
+func handle_inputs(_input_event: InputEvent) -> void :
 	pass
 
-func physics_update(delta: float) -> void:
+func physics_update(_delta: float) -> void:
 	dir = Input.get_axis("move_left", "move_right")
 
 	if not anim_player :

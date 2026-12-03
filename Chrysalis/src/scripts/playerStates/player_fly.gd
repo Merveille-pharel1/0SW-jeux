@@ -26,7 +26,7 @@ func enter():
 func _input(event: InputEvent) -> void:
 	handle_inputs(event)
 
-func handle_inputs(input_event: InputEvent) -> void :
+func handle_inputs(_input_event: InputEvent) -> void :
 
 	if Input.is_action_just_pressed("jump") or Input.is_action_just_pressed("toggle_fly"):
 		Transitioned.emit(self, "PlayerFall")

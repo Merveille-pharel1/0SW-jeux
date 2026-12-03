@@ -171,8 +171,8 @@ libraries/ = SubResource("AnimationLibrary_xxgy3")
 [node name="EnnemyAttack" parent="StateMachine" parent_id_path=PackedInt32Array(532768462) index="0" unique_id=777975523 node_paths=PackedStringArray("ennemy")]
 ennemy = NodePath("../..")
 attack_damage = 16
-preparation_delay = 0.45
-recovery_delay = 1.05
+preparation_delay = 0.9
+recovery_delay = 0.45
 
 [node name="EnnemyChase" parent="StateMachine" parent_id_path=PackedInt32Array(532768462) index="1" unique_id=1625240294 node_paths=PackedStringArray("ennemy")]
 ennemy = NodePath("../..")

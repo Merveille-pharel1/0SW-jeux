@@ -26,7 +26,7 @@ func enter():
 func _input(event: InputEvent) -> void:
 	handle_inputs(event)
 
-func handle_inputs(input_event: InputEvent) -> void :
+func handle_inputs(_input_event: InputEvent) -> void :
 	pass
 
 
@@ -58,4 +58,3 @@ func exit() -> void:
 
 	if anim_player.animation_finished.is_connected(_on_animation_finished):
 		anim_player.animation_finished.disconnect(_on_animation_finished)
-

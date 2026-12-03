@@ -39,7 +39,7 @@ func handle_inputs(input_event: InputEvent) -> void :
 		Transitioned.emit(self, "PlayerRun")
 
 
-func physics_update(delta: float) -> void:
+func physics_update(_delta: float) -> void:
 
 	if not anim_player :
 		anim_player = player.get_animation_player()

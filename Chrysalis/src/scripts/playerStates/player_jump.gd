@@ -16,7 +16,7 @@ func enter():
 func _input(event: InputEvent) -> void:
 	handle_inputs(event)
 
-func handle_inputs(input_event: InputEvent) -> void :
+func handle_inputs(_input_event: InputEvent) -> void :
 	dir = Input.get_axis("move_left", "move_right")
 
 	if dir != 0 and player.is_on_floor():
@@ -32,7 +32,7 @@ func handle_inputs(input_event: InputEvent) -> void :
 		Transitioned.emit(self, "PlayerFly")
 	
 
-func physics_update(delta: float) -> void:
+func physics_update(_delta: float) -> void:
 	if not anim_player :
 		anim_player = player.get_animation_player()
 

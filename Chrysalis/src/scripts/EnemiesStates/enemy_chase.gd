@@ -14,9 +14,9 @@ func enter():
 	ennemy.get_animation_player().play("Patrol")
 
 func _input(event: InputEvent) -> void:
-	pass
+	handle_inputs(event)
 
-func handle_inputs(input_event: InputEvent) -> void :	
+func handle_inputs(_input_event: InputEvent) -> void :	
 	pass
 
 func physics_update(delta: float) -> void:
@@ -34,8 +34,6 @@ func physics_update(delta: float) -> void:
 		return
 
 	ennemy.face_player()
-	if ennemy.is_boss:
-		print(ennemy.can_attack_player())
 		
 	if ennemy.can_attack_player():
 		Transitioned.emit(self, "EnnemyAttack")

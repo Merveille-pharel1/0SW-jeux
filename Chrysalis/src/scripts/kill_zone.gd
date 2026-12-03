@@ -10,7 +10,7 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	pass
 
-func _on_body_entered(body: Node2D) -> void:
+func _on_body_entered(_body: Node2D) -> void:
 	var player = get_tree().get_first_node_in_group("player") as Player
 	player.receive_hit(player.max_health)
 

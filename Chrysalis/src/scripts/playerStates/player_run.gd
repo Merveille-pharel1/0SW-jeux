@@ -33,7 +33,7 @@ func handle_inputs(input_event: InputEvent) -> void :
 		Transitioned.emit(self, "PlayerFly")
 
 
-func physics_update(delta: float) -> void:
+func physics_update(_delta: float) -> void:
 
 	dir = Input.get_axis("move_left", "move_right")
 

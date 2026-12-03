@@ -17,9 +17,9 @@ func enter():
 
 
 func _input(event: InputEvent) -> void:
-	pass
+	handle_inputs(event)
 
-func handle_inputs(input_event: InputEvent) -> void :	
+func handle_inputs(_input_event: InputEvent) -> void :	
 	pass
 
 func physics_update(delta: float) -> void:

@@ -14,5 +14,5 @@ func manage_end_game() -> void:
             get_tree().quit()
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
     manage_end_game()
