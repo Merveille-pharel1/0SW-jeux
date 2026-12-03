@@ -50,7 +50,7 @@ J’ai créé un panneau qui parcourt les actions de l’InputMap et affiche leu
 
 Lorsqu’une commande est sélectionnée, le panneau attend une nouvelle entrée. Il vérifie qu’elle correspond au périphérique choisi, remplace l’ancienne association et actualise le bouton. Les commandes sont enregistrées dans un fichier de configuration, puis restaurées au chargement du panneau.
 
-![Schéma de modification des touches](/docs/images/controls-diagram.png)
+![Schéma de modification des touches](../Chrysalis/docs/images/controls-diagram.png)
 
 *Figure 1 — Réaffectation et restauration des commandes dans le panneau Contrôles de CHRYSALIS.*
 
