@@ -4,6 +4,7 @@ extends CanvasLayer
 @onready var health_bar: TextureProgressBar = $HUD/PlayerHealthBar
 @onready var portrait: TextureRect = $HUD/Portrait
 @onready var percentage: Label = $HUD/HealthPercentage
+@onready var time_label: Label = $HUD/TimePanel/TimeRow/TimeValue
 
 @export var player_path: NodePath = NodePath("..")
 @export var screen_margin := Vector2(24.0, 20.0)
@@ -11,9 +12,11 @@ extends CanvasLayer
 @export var portrait_texture: Texture2D
 @export var portrait_frame := Vector2i(0, 0)
 var _player: Node
+var _displayed_second: int = -1
 
 
 func _ready() -> void:
+	_refresh_time()
 	hud.position = screen_margin
 	hud.scale = Vector2.ONE * hud_scale
 
@@ -93,3 +96,15 @@ func _layout_percentage() -> void:
 	var fill_position := health_bar.position + health_bar.texture_progress_offset * health_bar.scale
 	percentage.size = fill_size
 	percentage.position = fill_position + (fill_size - percentage.size) / 2.0
+
+
+func _process(_delta: float) -> void:
+	_refresh_time()
+
+
+func _refresh_time() -> void:
+	var seconds := floori(RunStats.get_elapsed_ms() / 1000.0)
+	if seconds == _displayed_second:
+		return
+	_displayed_second = seconds
+	time_label.text = "%02d:%02d" % [floori(seconds / 60.0), seconds % 60]

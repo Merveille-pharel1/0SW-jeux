@@ -130,3 +130,8 @@ func _section(level_id: String, difficulty: String) -> String:
 func format_time(milliseconds: int) -> String:
 	var seconds := floori(milliseconds / 1000.0)
 	return "%02d:%02d.%03d" % [floori(seconds / 60.0), seconds % 60, milliseconds % 1000]
+
+
+# Lecture du chronomètre existant : aucun second compteur dans le HUD.
+func get_elapsed_ms() -> int:
+	return roundi(_elapsed * 1000.0)
