@@ -73,7 +73,7 @@ Ce mécanisme adapte les limites de déplacement de la caméra à la zone explor
 
 Des zones de détection dans le laboratoire ainsi que des marqueurs définissant les limites de chaque section. Lorsque Noé traverse une zone, le système sélectionne les limites correspondantes et les applique progressivement pour éviter un changement brusque de cadrage. Le zoom varie également selon la taille de la fenêtre, et les limites sont recalculées à partir des positions initiales des marqueurs pour tenir compte de la surface visible.
 
-![Adaptation des limites de la caméra](/docs/images/markers-diagram.png)
+![Adaptation des limites de la caméra](../Chrysalis/docs/images/markers-diagram.png)
 
 *Figure 5 — Adaptation des limites de la caméra aux zones du laboratoire et à la taille de la fenêtre.*
 
@@ -96,7 +96,7 @@ Une machine à états finis organise un personnage en plusieurs comportements di
 
 **Implémentation dans le projet**
 
-![Transitions du joueur](/docs/images/state-diagram.png)
+![Transitions du joueur](../Chrysalis/docs/images/state-diagram.png)
 
 *Figure 5 — Principales transitions entre les états de déplacement de Noé.*
 
