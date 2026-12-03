@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://m5u84k6jx5lp" path="res://scripts/forest_level.gd" id="1_qbm50"]
 [ext_resource type="Texture2D" uid="uid://3855a8sqqaag" path="res://assets/sprites/levels/forest/mountains2.png" id="1_uwhs1"]
 [ext_resource type="Shader" uid="uid://bru0abmkvw7e2" path="res://shaders/tree_background.gdshader" id="2_adhun"]
-[ext_resource type="PackedScene" uid="uid://cv3bu2oh4pxq4" path="res://scenes/ant_ennemy.tscn" id="2_tpi6n"]
+[ext_resource type="PackedScene" uid="uid://cv3bu2oh4pxq4" path="res://scenes/Enemies/ant_ennemy.tscn" id="2_tpi6n"]
 [ext_resource type="Texture2D" uid="uid://bm3lpjtldtj05" path="res://assets/sprites/levels/forest/arbres2.png" id="3_qbm50"]
 [ext_resource type="Texture2D" uid="uid://dv6qlclp1r1cf" path="res://assets/sprites/levels/forest/forest_tileset.png" id="5_ccmva"]
 [ext_resource type="Script" uid="uid://bmqlf5gknsc4l" path="res://scripts/camera_player.gd" id="6_ccmva"]
@@ -12,7 +12,11 @@
 [ext_resource type="PackedScene" uid="uid://iof7sml8pu2y" path="res://scenes/laboratory_level.tscn" id="9_uwhs1"]
 [ext_resource type="PackedScene" uid="uid://ccskppbt0287x" path="res://scenes/moving_platform.tscn" id="10_adhun"]
 [ext_resource type="PackedScene" uid="uid://c27f61xgwp0y3" path="res://scenes/pause_menu.tscn" id="10_qbm50"]
+[ext_resource type="PackedScene" uid="uid://cxeyxndwgxaxo" path="res://scenes/Enemies/termite_ennemy.tscn" id="12_olbbe"]
 [ext_resource type="PackedScene" uid="uid://ce17gx5ja5pnb" path="res://scenes/kill_zone.tscn" id="13_4fxds"]
+[ext_resource type="PackedScene" uid="uid://fdaqtqctcdap" path="res://scenes/Enemies/hornet_enemy.tscn" id="13_dcuqg"]
+[ext_resource type="PackedScene" uid="uid://ca4pfoqrf2uge" path="res://scenes/Enemies/beetle_enemy.tscn" id="14_xce6b"]
+[ext_resource type="PackedScene" uid="uid://bjjynn0lnjx7m" path="res://scenes/Enemies/earwig_ennemy.tscn" id="15_pvmcd"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_0hol4"]
 shader = ExtResource("2_adhun")
@@ -756,9 +760,6 @@ tile_size = Vector2i(64, 64)
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_fws66")
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_71xte"]
-size = Vector2(12013, 20)
-
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_jckq6"]
 
 [node name="ForestLevel" type="Node2D" unique_id=904815355]
@@ -814,25 +815,36 @@ position = Vector2(9576, 388)
 offset = Vector2(600, 0)
 duration = 4.0
 
-[node name="AntEnnemy" parent="Environment" unique_id=1928453538 instance=ExtResource("2_tpi6n")]
-position = Vector2(305, 73)
-
-[node name="AntEnnemy2" parent="Environment" unique_id=65247443 instance=ExtResource("2_tpi6n")]
-position = Vector2(3646, 201)
-
-[node name="AntEnnemy3" parent="Environment" unique_id=2095605302 instance=ExtResource("2_tpi6n")]
-position = Vector2(12128, 324)
-
 [node name="Portal" parent="Environment" unique_id=2055798605 instance=ExtResource("8_4fxds")]
 z_index = -1
 position = Vector2(13205, 278)
 next_scene = ExtResource("9_uwhs1")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=634700226]
+[node name="Enemies" type="Node" parent="Environment" unique_id=2100496669]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=914491969]
-position = Vector2(5992, -176)
-shape = SubResource("RectangleShape2D_71xte")
+[node name="AntEnnemy" parent="Environment/Enemies" unique_id=2095605302 instance=ExtResource("2_tpi6n")]
+position = Vector2(11966, 53)
+max_health = 100
+lose_player_distance = 350.0
+patrol_radius = 300.0
+detection_radius = 300.0
+boss_size_multiplier = 1.8
+
+[node name="TermiteEnnemy" parent="Environment/Enemies" unique_id=1928453538 instance=ExtResource("12_olbbe")]
+position = Vector2(-372, 193)
+
+[node name="HornetEnemy" parent="Environment/Enemies" unique_id=1106336170 instance=ExtResource("13_dcuqg")]
+position = Vector2(3420, -49)
+
+[node name="HornetEnemy2" parent="Environment/Enemies" unique_id=114112870 instance=ExtResource("13_dcuqg")]
+position = Vector2(2034.7307, -98.84509)
+
+[node name="BeetleEnemy" parent="Environment/Enemies" unique_id=1037556187 instance=ExtResource("14_xce6b")]
+position = Vector2(6738, -183)
+
+[node name="EarwigEnnemy" parent="Environment/Enemies" unique_id=1107571004 instance=ExtResource("15_pvmcd")]
+position = Vector2(4456, 121)
+enemy_size_multiplier = 1.2
 
 [node name="PauseMenu" parent="." unique_id=1255147010 instance=ExtResource("10_qbm50")]
 

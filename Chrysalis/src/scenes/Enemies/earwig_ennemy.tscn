@@ -1,19 +1,19 @@
-[gd_scene format=3 uid="uid://d0dku3ei5e0cm"]
+[gd_scene format=3 uid="uid://bjjynn0lnjx7m"]
 
-[ext_resource type="PackedScene" uid="uid://cyujuybm5wskf" path="res://scenes/ennemy.tscn" id="1_m261u"]
-[ext_resource type="Shader" uid="uid://bm03uqlvkhmd6" path="res://shaders/player_hit_flash.gdshader" id="2_d2rf4"]
-[ext_resource type="Texture2D" uid="uid://km8tpernqyvb" path="res://assets/sprites/ennemies/ennemis-aerien/phalene-ennemi.png" id="3_d2rf4"]
+[ext_resource type="PackedScene" uid="uid://cyujuybm5wskf" path="res://scenes/Enemies/ennemy.tscn" id="1_atr4k"]
+[ext_resource type="Shader" uid="uid://bm03uqlvkhmd6" path="res://shaders/player_hit_flash.gdshader" id="2_7m3e3"]
+[ext_resource type="Texture2D" uid="uid://beexxehcy4cay" path="res://assets/sprites/ennemies/ennemis-terrestres/perce-oreille-8poses.png" id="3_8b64y"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_d2rf4"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_atr4k"]
 resource_local_to_scene = true
-shader = ExtResource("2_d2rf4")
+shader = ExtResource("2_7m3e3")
 shader_parameter/hit_color = Color(1, 0.88, 0.88, 1)
 shader_parameter/hit_strength = 0.0
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_d2rf4"]
-size = Vector2(77, 65)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_idsao"]
+size = Vector2(74, 90)
 
-[sub_resource type="Animation" id="Animation_1if44"]
+[sub_resource type="Animation" id="Animation_7lby2"]
 resource_name = "Attack"
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -22,13 +22,13 @@ tracks/0/path = NodePath("Icon:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.099999994, 0.19999999, 0.33333334, 0.46666664, 0.6, 0.73333335, 0.8666667),
+"times": PackedFloat32Array(0, 0.06666667, 0.16666667, 0.3, 0.43333334, 0.6, 0.73333335, 0.8666667),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [16, 17, 18, 19, 20, 21, 22, 23]
+"values": [16, 17, 18, 19, 18, 21, 22, 23]
 }
 
-[sub_resource type="Animation" id="Animation_d2rf4"]
+[sub_resource type="Animation" id="Animation_l5rhw"]
 resource_name = "Chase"
 length = 0.533
 loop_mode = 1
@@ -45,7 +45,7 @@ tracks/0/keys = {
 "values": [8, 9, 10, 11, 12, 13, 14, 15]
 }
 
-[sub_resource type="Animation" id="Animation_6kd5n"]
+[sub_resource type="Animation" id="Animation_debsf"]
 resource_name = "Death"
 length = 1.2
 tracks/0/type = "value"
@@ -55,13 +55,13 @@ tracks/0/path = NodePath("Icon:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.16666667, 0.33333334, 0.46666667, 0.6333333, 0.8, 0.93333334, 1.0666667),
+"times": PackedFloat32Array(0, 0.16666667, 0.33333334, 0.5, 0.6666667, 0.8, 0.9333334, 1.0666667),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [24, 25, 26, 27, 28, 29, 30, 31]
 }
 
-[sub_resource type="Animation" id="Animation_1k566"]
+[sub_resource type="Animation" id="Animation_w2wkd"]
 resource_name = "Idle"
 length = 1.2
 loop_mode = 1
@@ -72,15 +72,14 @@ tracks/0/path = NodePath("Icon:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.16666667, 0.33333334, 0.5, 0.6666667, 0.8, 0.93333334, 1.0666667),
+"times": PackedFloat32Array(0, 0.16666667, 0.33333334, 0.5, 0.6666667, 0.8, 0.9333334, 1.0666667),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [0, 1, 2, 3, 4, 5, 6, 7]
 }
 
-[sub_resource type="Animation" id="Animation_fnqip"]
+[sub_resource type="Animation" id="Animation_30f1s"]
 resource_name = "Patrol"
-length = 0.8
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -89,13 +88,13 @@ tracks/0/path = NodePath("Icon:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.099999994, 0.19999999, 0.3, 0.39999998, 0.5, 0.6, 0.7),
+"times": PackedFloat32Array(0, 0.099999994, 0.19999999, 0.33333334, 0.46666664, 0.6, 0.73333335, 0.8666667),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [8, 9, 10, 11, 12, 13, 14, 15]
 }
 
-[sub_resource type="Animation" id="Animation_t554f"]
+[sub_resource type="Animation" id="Animation_hov12"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -110,63 +109,69 @@ tracks/0/keys = {
 "values": [0]
 }
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_7s58j"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hov12"]
 _data = {
-&"Attack": SubResource("Animation_1if44"),
-&"Chase": SubResource("Animation_d2rf4"),
-&"Death": SubResource("Animation_6kd5n"),
-&"Idle": SubResource("Animation_1k566"),
-&"Patrol": SubResource("Animation_fnqip"),
-&"RESET": SubResource("Animation_t554f")
+&"Attack": SubResource("Animation_7lby2"),
+&"Chase": SubResource("Animation_l5rhw"),
+&"Death": SubResource("Animation_debsf"),
+&"Idle": SubResource("Animation_w2wkd"),
+&"Patrol": SubResource("Animation_30f1s"),
+&"RESET": SubResource("Animation_hov12")
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jckq6"]
-size = Vector2(30.600677, 56)
+size = Vector2(36, 96)
 
-[node name="GeometerMoth" unique_id=1928453538 instance=ExtResource("1_m261u")]
-ennemy_type = "Aerial"
-is_boss = true
-
-[node name="HealthBar" parent="." index="0" unique_id=778722980]
-gap = 0.0
+[node name="EarwigEnnemy" unique_id=1928453538 instance=ExtResource("1_atr4k")]
+max_health = 75
+lose_player_distance = 380.0
+patrol_radius = 170.0
+detection_radius = 250.0
 
 [node name="Icon" parent="." index="1" unique_id=1456242847]
-material = SubResource("ShaderMaterial_d2rf4")
-texture = ExtResource("3_d2rf4")
+material = SubResource("ShaderMaterial_atr4k")
+texture = ExtResource("3_8b64y")
 hframes = 8
 vframes = 4
 
 [node name="CollisionShape2D" parent="." index="2" unique_id=2091979700]
-position = Vector2(9.5, -0.5)
-shape = SubResource("RectangleShape2D_d2rf4")
+position = Vector2(7, 12)
+shape = SubResource("RectangleShape2D_idsao")
 
 [node name="AnimationPlayer" parent="." index="3" unique_id=655448343]
-libraries/ = SubResource("AnimationLibrary_7s58j")
+libraries/ = SubResource("AnimationLibrary_hov12")
 
 [node name="EnnemyAttack" parent="StateMachine" parent_id_path=PackedInt32Array(532768462) index="0" unique_id=777975523 node_paths=PackedStringArray("ennemy")]
 ennemy = NodePath("../..")
+attack_damage = 12
+preparation_delay = 0.4
+recovery_delay = 0.9
 
 [node name="EnnemyChase" parent="StateMachine" parent_id_path=PackedInt32Array(532768462) index="1" unique_id=1625240294 node_paths=PackedStringArray("ennemy")]
 ennemy = NodePath("../..")
+chase_speed = 180.0
+lose_sight_delay = 0.65
 
 [node name="EnnemyDeath" parent="StateMachine" parent_id_path=PackedInt32Array(532768462) index="2" unique_id=999997135 node_paths=PackedStringArray("ennemy")]
 ennemy = NodePath("../..")
 
 [node name="EnnemyPatrol" parent="StateMachine" parent_id_path=PackedInt32Array(532768462) index="3" unique_id=1838267013 node_paths=PackedStringArray("ennemy")]
 ennemy = NodePath("../..")
+move_speed = 60.0
 
 [node name="PlayerDetector" parent="." index="5" unique_id=918879480]
+position = Vector2(0, 21)
 target_position = Vector2(-200, 0)
 
 [node name="FloorDectector" parent="." index="6" unique_id=1191371614]
-target_position = Vector2(-64, 39)
+target_position = Vector2(-65, 66)
 
 [node name="EnnemyHitbox" parent="." index="7" unique_id=38431740]
-position = Vector2(-45.30034, -1)
+position = Vector2(-44, 3)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="EnnemyHitbox" index="0" unique_id=463888620]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnnemyHitbox" index="0" unique_id=1255571857]
 shape = SubResource("RectangleShape2D_jckq6")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="EnnemyHurtbox" parent_id_path=PackedInt32Array(339930457) index="0" unique_id=751661268]
-position = Vector2(9.5, -0.5)
-shape = SubResource("RectangleShape2D_d2rf4")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnnemyHurtbox" parent_id_path=PackedInt32Array(339930457) index="0" unique_id=1457874868]
+position = Vector2(7, 12)
+shape = SubResource("RectangleShape2D_idsao")

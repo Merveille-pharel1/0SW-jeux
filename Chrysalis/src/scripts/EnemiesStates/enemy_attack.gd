@@ -15,6 +15,8 @@ var elapsedTime : float = 0.0
 func enter() -> void:
 	anim_ennemy = ennemy.get_animation_player()
 	ennemy.velocity.x = 0.0
+	if ennemy.is_aerial():
+		ennemy.velocity.y = 0.0
 
 	if not anim_ennemy.animation_finished.is_connected(_on_animation_finished):
 		anim_ennemy.animation_finished.connect(_on_animation_finished)

@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://cv3bu2oh4pxq4"]
 
-[ext_resource type="PackedScene" uid="uid://cyujuybm5wskf" path="res://scenes/ennemy.tscn" id="1_undof"]
+[ext_resource type="PackedScene" uid="uid://cyujuybm5wskf" path="res://scenes/Enemies/ennemy.tscn" id="1_undof"]
 [ext_resource type="Texture2D" uid="uid://dxoroesqiiyjw" path="res://assets/sprites/ennemies/ennemis-terrestres/ant_spritesheet.png" id="2_78fg7"]
 [ext_resource type="Shader" uid="uid://bm03uqlvkhmd6" path="res://shaders/player_hit_flash.gdshader" id="2_j154y"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_78fg7"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7xwtj"]
 resource_local_to_scene = true
 shader = ExtResource("2_j154y")
 shader_parameter/hit_color = Color(1, 0.88, 0.88, 1)
@@ -144,11 +144,17 @@ radius = 34.0
 height = 124.0
 
 [node name="AntEnnemy" unique_id=1928453538 instance=ExtResource("1_undof")]
+max_health = 200
+lose_player_distance = 520.0
 direction = 1
+patrol_radius = 240.0
+detection_radius = 360.0
 is_boss = true
+enemy_size_multiplier = 2.0
+boss_size_multiplier = 1.0
 
 [node name="Icon" parent="." index="1" unique_id=1456242847]
-material = SubResource("ShaderMaterial_78fg7")
+material = SubResource("ShaderMaterial_7xwtj")
 position = Vector2(1, -1)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("2_78fg7")
@@ -164,18 +170,25 @@ libraries/ = SubResource("AnimationLibrary_xxgy3")
 
 [node name="EnnemyAttack" parent="StateMachine" parent_id_path=PackedInt32Array(532768462) index="0" unique_id=777975523 node_paths=PackedStringArray("ennemy")]
 ennemy = NodePath("../..")
+attack_damage = 16
+preparation_delay = 0.45
+recovery_delay = 1.05
 
 [node name="EnnemyChase" parent="StateMachine" parent_id_path=PackedInt32Array(532768462) index="1" unique_id=1625240294 node_paths=PackedStringArray("ennemy")]
 ennemy = NodePath("../..")
+chase_speed = 210.0
+lose_sight_delay = 1.0
 
 [node name="EnnemyDeath" parent="StateMachine" parent_id_path=PackedInt32Array(532768462) index="2" unique_id=999997135 node_paths=PackedStringArray("ennemy")]
 ennemy = NodePath("../..")
 
 [node name="EnnemyPatrol" parent="StateMachine" parent_id_path=PackedInt32Array(532768462) index="3" unique_id=1838267013 node_paths=PackedStringArray("ennemy")]
 ennemy = NodePath("../..")
+move_speed = 65.0
+reaction_delay = 0.35
 
 [node name="PlayerDetector" parent="." index="5" unique_id=918879480]
-position = Vector2(0, 20)
+position = Vector2(0, 27)
 target_position = Vector2(500, 0)
 
 [node name="FloorDectector" parent="." index="6" unique_id=1191371614]

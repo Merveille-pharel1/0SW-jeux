@@ -16,7 +16,13 @@ extends CharacterBody2D
 @export var lose_player_distance: float = 350.0
 @export_enum("Gauche:-1", "Droite:1") var direction := -1 
 @export var patrol_radius: float = 300.0
+@export_range(50.0, 1000.0, 10.0) var detection_radius: float = 300.0
 @export var is_boss: bool = false
+
+@export_group("Taille des ennemis")
+@export_range(1.0, 3.0, 0.05) var enemy_size_multiplier: float = 1.35
+@export_range(1.0, 3.0, 0.05) var boss_size_multiplier: float = 1.8
+@export_group("")
 
 
 signal hit_received(amount: int)
@@ -34,6 +40,10 @@ var death_counted := false
 
 
 func _ready() -> void:
+	_apply_enemy_size()
+	# Portée indépendante de la taille et du rayon de patrouille.
+	if _player_detector != null:
+		_player_detector.target_position = Vector2(detection_radius * direction, 0.0)
 	health = max_health
 	health_bar.max_value = max_health
 	health_bar.value = health
@@ -102,7 +112,7 @@ func sees_player() -> bool:
 		return collider != null and (collider == target or target.is_ancestor_of(collider))
 	else: 
 		
-		return get_distance_to_player() < patrol_radius
+		return get_distance_to_player() < detection_radius
 
 
 
@@ -208,3 +218,46 @@ func register_death() -> void:
 
 	death_counted = true
 	RunStats.register_kill(is_boss)
+
+# Appliqué une seule fois au démarrage, sans agrandir le CharacterBody2D.
+func _apply_enemy_size() -> void:
+	var factor := boss_size_multiplier if is_boss else enemy_size_multiplier
+	var pivot := Vector2.ZERO
+	var body_shape := $CollisionShape2D as CollisionShape2D
+	if not is_aerial() and body_shape.shape != null:
+		var body_rect: Rect2 = body_shape.transform * body_shape.shape.get_rect()
+		# Garder les pieds à leur hauteur initiale dans le niveau.
+		pivot.y = body_rect.end.y
+
+	for node: Node2D in [_sprite, body_shape, hitbox, hurtbox,
+			_player_detector, _floor_detector]:
+		if node == null:
+			continue
+		node.position = pivot + (node.position - pivot) * factor
+		_resize_enemy_part(node, factor)
+
+	# La barre garde sa taille lisible et suit le haut du sprite agrandi.
+	$HealthBar._update_position()
+
+
+func _resize_enemy_part(node: Node, factor: float) -> void:
+	if node is Sprite2D:
+		node.scale *= factor
+	elif node is CollisionShape2D and node.shape != null:
+		# Chaque instance garde sa propre forme, même si la scène la partage.
+		var shape: Shape2D = node.shape.duplicate()
+		if shape is RectangleShape2D:
+			shape.size *= factor
+		elif shape is CapsuleShape2D:
+			shape.height *= factor
+			shape.radius *= factor
+		elif shape is CircleShape2D:
+			shape.radius *= factor
+		node.shape = shape
+	elif node is RayCast2D:
+		node.target_position *= factor
+
+	for child in node.get_children():
+		if child is Node2D:
+			child.position *= factor
+		_resize_enemy_part(child, factor)

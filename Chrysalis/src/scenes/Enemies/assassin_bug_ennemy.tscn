@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://bc2qjah2k64tx"]
 
-[ext_resource type="PackedScene" uid="uid://cyujuybm5wskf" path="res://scenes/ennemy.tscn" id="1_jvprd"]
+[ext_resource type="PackedScene" uid="uid://cyujuybm5wskf" path="res://scenes/Enemies/ennemy.tscn" id="1_jvprd"]
 [ext_resource type="Shader" uid="uid://bm03uqlvkhmd6" path="res://shaders/player_hit_flash.gdshader" id="2_nk7op"]
 [ext_resource type="Texture2D" uid="uid://k7prlmasab2h" path="res://assets/sprites/ennemies/ennemis-terrestres/reduve-duelliste-8poses.png" id="3_nk7op"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_nk7op"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0djrh"]
 resource_local_to_scene = true
 shader = ExtResource("2_nk7op")
 shader_parameter/hit_color = Color(1, 0.88, 0.88, 1)
@@ -135,41 +135,52 @@ _data = {
 size = Vector2(49, 23)
 
 [node name="AssassinBugEnnemy" unique_id=1928453538 instance=ExtResource("1_jvprd")]
-ennemy_type = &"Ground"
+max_health = 60
+lose_player_distance = 430.0
+patrol_radius = 160.0
+detection_radius = 290.0
 
-[node name="Icon" parent="." index="0" unique_id=1456242847]
-material = SubResource("ShaderMaterial_nk7op")
+[node name="Icon" parent="." index="1" unique_id=1456242847]
+material = SubResource("ShaderMaterial_0djrh")
 texture = ExtResource("3_nk7op")
 hframes = 8
 vframes = 4
 frame = 24
 
-[node name="CollisionShape2D" parent="." index="1" unique_id=2091979700]
+[node name="CollisionShape2D" parent="." index="2" unique_id=2091979700]
 position = Vector2(15, 20.5)
 shape = SubResource("RectangleShape2D_yhlln")
 
-[node name="AnimationPlayer" parent="." index="2" unique_id=655448343]
+[node name="AnimationPlayer" parent="." index="3" unique_id=655448343]
 libraries/ = SubResource("AnimationLibrary_0rj6i")
 
 [node name="EnnemyAttack" parent="StateMachine" parent_id_path=PackedInt32Array(532768462) index="0" unique_id=777975523 node_paths=PackedStringArray("ennemy")]
 ennemy = NodePath("../..")
+attack_damage = 14
+preparation_delay = 0.35
+recovery_delay = 1.05
 
 [node name="EnnemyChase" parent="StateMachine" parent_id_path=PackedInt32Array(532768462) index="1" unique_id=1625240294 node_paths=PackedStringArray("ennemy")]
 ennemy = NodePath("../..")
+chase_speed = 240.0
+lose_sight_delay = 0.8
 
 [node name="EnnemyDeath" parent="StateMachine" parent_id_path=PackedInt32Array(532768462) index="2" unique_id=999997135 node_paths=PackedStringArray("ennemy")]
 ennemy = NodePath("../..")
 
 [node name="EnnemyPatrol" parent="StateMachine" parent_id_path=PackedInt32Array(532768462) index="3" unique_id=1838267013 node_paths=PackedStringArray("ennemy")]
 ennemy = NodePath("../..")
+move_speed = 65.0
+reaction_delay = 0.18
 
-[node name="PlayerDetector" parent="." index="4" unique_id=918879480]
+[node name="PlayerDetector" parent="." index="5" unique_id=918879480]
+position = Vector2(0, 18)
 target_position = Vector2(-200, 0)
 
-[node name="FloorDectector" parent="." index="5" unique_id=1191371614]
+[node name="FloorDectector" parent="." index="6" unique_id=1191371614]
 target_position = Vector2(-56, 66)
 
-[node name="EnnemyHitbox" parent="." index="6" unique_id=38431740]
+[node name="EnnemyHitbox" parent="." index="7" unique_id=38431740]
 position = Vector2(-34.5, 17.5)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="EnnemyHitbox" index="0" unique_id=1060074608]

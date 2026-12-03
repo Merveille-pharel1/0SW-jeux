@@ -1,27 +1,27 @@
 [gd_scene format=3 uid="uid://cyujuybm5wskf"]
 
-[ext_resource type="Script" uid="uid://jn1jr0r4yp5j" path="res://scripts/state_machine.gd" id="1_7waic"]
-[ext_resource type="Script" uid="uid://bxwe4flral6t" path="res://scripts/ennemy.gd" id="1_614tr"]
-[ext_resource type="Shader" uid="uid://bm03uqlvkhmd6" path="res://shaders/player_hit_flash.gdshader" id="2_batjq"]
-[ext_resource type="PackedScene" uid="uid://cu0o27q1mndvm" path="res://scenes/enemy_health_bar_root.tscn" id="2_gm5vn"]
-[ext_resource type="PackedScene" uid="uid://dbkd147286e86" path="res://scenes/hitbox.tscn" id="3_n4lfa"]
-[ext_resource type="PackedScene" uid="uid://dlhx7v8p5skdf" path="res://scenes/hurtbox.tscn" id="4_batjq"]
-[ext_resource type="Script" uid="uid://bgypf1i2wu30h" path="res://scripts/EnemiesStates/enemy_attack.gd" id="4_hkdl5"]
-[ext_resource type="Script" uid="uid://dpn22j3ffxi6u" path="res://scripts/EnemiesStates/enemy_chase.gd" id="5_svqgc"]
-[ext_resource type="Script" uid="uid://b5pwt83vfrgqi" path="res://scripts/EnemiesStates/enemy_death.gd" id="6_gm5vn"]
-[ext_resource type="Script" uid="uid://beahysgbn8vl5" path="res://scripts/EnemiesStates/enemy_patrol.gd" id="7_nuyak"]
+[ext_resource type="Script" uid="uid://bxwe4flral6t" path="res://scripts/ennemy.gd" id="1_ihaqj"]
+[ext_resource type="PackedScene" uid="uid://cu0o27q1mndvm" path="res://scenes/Enemies/enemy_health_bar_root.tscn" id="2_qeuy5"]
+[ext_resource type="Shader" uid="uid://bm03uqlvkhmd6" path="res://shaders/player_hit_flash.gdshader" id="3_53oi2"]
+[ext_resource type="Script" uid="uid://jn1jr0r4yp5j" path="res://scripts/state_machine.gd" id="4_vuh6g"]
+[ext_resource type="Script" uid="uid://bgypf1i2wu30h" path="res://scripts/EnemiesStates/enemy_attack.gd" id="5_qxve0"]
+[ext_resource type="Script" uid="uid://dpn22j3ffxi6u" path="res://scripts/EnemiesStates/enemy_chase.gd" id="6_avhyf"]
+[ext_resource type="Script" uid="uid://b5pwt83vfrgqi" path="res://scripts/EnemiesStates/enemy_death.gd" id="7_dkn7o"]
+[ext_resource type="Script" uid="uid://beahysgbn8vl5" path="res://scripts/EnemiesStates/enemy_patrol.gd" id="8_bhroo"]
+[ext_resource type="PackedScene" uid="uid://dbkd147286e86" path="res://scenes/hitbox.tscn" id="9_crtcs"]
+[ext_resource type="PackedScene" uid="uid://dlhx7v8p5skdf" path="res://scenes/hurtbox.tscn" id="10_w5phs"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_f1ej7"]
 resource_local_to_scene = true
-shader = ExtResource("2_batjq")
+shader = ExtResource("3_53oi2")
 shader_parameter/hit_color = Color(1, 0.88, 0.88, 1)
 shader_parameter/hit_strength = 0.0
 
 [node name="Ennemy" type="CharacterBody2D" unique_id=1928453538]
 position = Vector2(-2, 2)
-script = ExtResource("1_614tr")
+script = ExtResource("1_ihaqj")
 
-[node name="HealthBar" parent="." unique_id=778722980 instance=ExtResource("2_gm5vn")]
+[node name="HealthBar" parent="." unique_id=778722980 instance=ExtResource("2_qeuy5")]
 z_index = 20
 position = Vector2(0, -70)
 gap = 6.0
@@ -34,23 +34,23 @@ material = SubResource("ShaderMaterial_f1ej7")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=655448343]
 
 [node name="StateMachine" type="Node" parent="." unique_id=532768462 node_paths=PackedStringArray("initial_state")]
-script = ExtResource("1_7waic")
+script = ExtResource("4_vuh6g")
 initial_state = NodePath("EnnemyPatrol")
 
 [node name="EnnemyAttack" type="Node" parent="StateMachine" unique_id=777975523]
-script = ExtResource("4_hkdl5")
+script = ExtResource("5_qxve0")
 metadata/_custom_type_script = "uid://bgypf1i2wu30h"
 
 [node name="EnnemyChase" type="Node" parent="StateMachine" unique_id=1625240294]
-script = ExtResource("5_svqgc")
+script = ExtResource("6_avhyf")
 metadata/_custom_type_script = "uid://dpn22j3ffxi6u"
 
 [node name="EnnemyDeath" type="Node" parent="StateMachine" unique_id=999997135]
-script = ExtResource("6_gm5vn")
+script = ExtResource("7_dkn7o")
 metadata/_custom_type_script = "uid://b5pwt83vfrgqi"
 
 [node name="EnnemyPatrol" type="Node" parent="StateMachine" unique_id=1838267013]
-script = ExtResource("7_nuyak")
+script = ExtResource("8_bhroo")
 metadata/_custom_type_script = "uid://beahysgbn8vl5"
 
 [node name="PlayerDetector" type="RayCast2D" parent="." unique_id=918879480]
@@ -60,10 +60,10 @@ collision_mask = 2
 [node name="FloorDectector" type="RayCast2D" parent="." unique_id=1191371614]
 target_position = Vector2(43, 43)
 
-[node name="EnnemyHitbox" parent="." unique_id=38431740 instance=ExtResource("3_n4lfa")]
+[node name="EnnemyHitbox" parent="." unique_id=38431740 instance=ExtResource("9_crtcs")]
 collision_layer = 16
 collision_mask = 32
 
-[node name="EnnemyHurtbox" parent="." unique_id=339930457 instance=ExtResource("4_batjq")]
+[node name="EnnemyHurtbox" parent="." unique_id=339930457 instance=ExtResource("10_w5phs")]
 collision_layer = 64
 collision_mask = 0
